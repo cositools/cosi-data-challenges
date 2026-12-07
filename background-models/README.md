@@ -28,7 +28,7 @@ Two versions of the BG models are provided:
 
 Note that the BG models are derived from the same simulations that were used to construct the mock dataset. No additional systematic differences have been introduced, other than those that result from the smoothing procedure. In contrast, the BG in the real flight data will differ from the simulated predictions, and so the BG models will need to be refined with in-flight measurements.
 
-In general, we recommend including each BG component in the fit as a template with a free normalization. Recommendations for specific types of analyses are given [below](#analysis-recommendations).
+In general, we recommend including each BG component in the fit as a template with a free normalization. For simpler analyses, the components can also be combined into a single template for the total BG, with a single free normalization. Recommendations for specific types of analyses are given [below](#analysis-recommendations).
 
 **Files:** The BG models are distributed through HEASARC, together with the other DC5 data products (see [data-products](../data-products/README.md)). The models are binned in Galactic coordinates and are organized by analysis energy range:
 
