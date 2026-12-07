@@ -44,6 +44,7 @@ Note that the BG models are derived from the same simulations that were used to 
 | Directory | Energy range | Corresponding science case |
 | --- | --- | --- |
 | `BG_Continuum` | Continuum | Continuum sources |
+| `BG_511keV` (coming soon) | 511 keV line | Positron annihilation |
 | `BG_1157keV` | 1157 keV line | <sup>44</sup>Ti |
 | `BG_1173keV` | 1173 keV line | <sup>60</sup>Fe (low-energy line) |
 | `BG_1333keV` | 1333 keV line | <sup>60</sup>Fe (high-energy line) |

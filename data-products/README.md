@@ -102,6 +102,6 @@ extended_source_response_Fe60_high_merged.h5.gz <br />
 <details>
   <summary>Background Models</summary>
   
-The background models are described in detail in the [background-models](../background-models/README.md) directory. They are provided in HDF5 format, organized by analysis energy range (continuum, 1157 keV, 1173 keV, 1333 keV, and 1809 keV), with one file per background component (EGB, Galactic diffuse emission, albedo photons, albedo cosmic rays, primary positrons, other instrumental components, and SAA protons). For example: <br />
+The background models are described in detail in the [background-models](../background-models/README.md) directory. They are provided in HDF5 format, organized by analysis energy range (continuum, 1157 keV, 1173 keV, 1333 keV, and 1809 keV, with 511 keV coming soon), with one file per background component (EGB, Galactic diffuse emission, albedo photons, albedo cosmic rays, primary positrons, other instrumental components, and SAA protons). For example: <br />
 BG_1809keV/1809keV_DC5_galactic_AlbedoPhotons_smoothed_fwhm_10.0deg.hdf5 <br />
 </details>
