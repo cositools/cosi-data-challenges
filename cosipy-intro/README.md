@@ -174,7 +174,7 @@ Once you have a global likelihood function, the analysis machinery is the same w
 
 ## Next steps and challenges
 
-The cosipy library is under active development in preparation for the COSI launch scheduled in 2027. There are currently +70 open issues and/or desired features as of today!
+The cosipy library is under active development in preparation for the COSI launch scheduled in 2027. There are many open issues and desired features, and contributions are welcome!
 
 There are three main development frontiers:
 
@@ -184,7 +184,7 @@ In Data Challenge 2, we assumed that the shape of the background distribution wa
 
 In DC3, we introduced methods to estimate the background directly from the data, but these resulted in large uncertainties.
 
-In DC4, background estimation techniques improved relative to DC3, but they have not yet been tested on the full, realistic DC4 dataset. We expect these methods will need to be refined based on what we observe, and will likely require a combination of simulated and data-driven background templates, as well as dedicated strategies tailored to specific analyses. This is one of the main *challenges* of DC4.
+In DC4, background estimation techniques improved relative to DC3, and they were tested on a realistic mock dataset for the first time. For DC5, we provide background models and analysis prescriptions for the first time (see [background-models](../background-models/README.md)). We expect these methods will need to be further refined, and will likely require a combination of simulated and data-driven background templates, as well as dedicated strategies tailored to specific analyses. This is one of the main *challenges* of DC5.
 
 ### Improve performance and reduce compute costs
 
@@ -195,7 +195,7 @@ There are several areas where we can likely make substantial improvements, inclu
 - Identify performance bottlenecks and improve code efficiency.
 - For unbinned analyses, improve event selection so we do not spend time processing low-quality events.
 
-Even with these improvements, some analyses (e.g., imaging the diffuse continuum emission) are expected to remain beyond the capabilities of a typical personal computer and will require execution on a large computing cluster. Setting up and running these analyses on a computing cluster is also one of the key DC4 *challenges*.
+Even with these improvements, some analyses (e.g., imaging the diffuse continuum emission) are expected to remain beyond the capabilities of a typical personal computer and will require execution on a large computing cluster. Setting up and running these analyses on a computing cluster is also one of the key DC5 *challenges*.
 
 ### Usability and maintenance
 
