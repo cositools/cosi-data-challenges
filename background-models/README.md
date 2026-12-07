@@ -3,7 +3,7 @@
 ### Overview
 The MeV band is characterized by high backgrounds (BGs). The total BG includes an instrumental component, which arises mainly from the prompt and delayed (activation) emission produced by the interactions of cosmic rays and trapped particles with the instrument and spacecraft, as well as astrophysical components, including the extragalactic gamma-ray background (EGB), albedo photons from the Earth's atmosphere, and the Galactic diffuse continuum emission. The EGB dominates the BG at low energies (below ~660 keV), while delayed activation from cosmic-ray primaries and albedo photons dominate at higher energies (see [background-simulations](../background-simulations/README.md)). An accurate understanding of the BG is essential for COSI science analyses, particularly when the BG cannot be reliably estimated directly from the data. This is the case, for example, for diffuse continuum emission and for line signals that coincide with instrumental BG lines (e.g. the 511 keV line).
 
-For DC5, we provide smooth BG models that can be used directly in fits to the mock data, together with recommendations for treating the BG in different types of analyses. The BG models are constructed from the detailed BG simulations, which are described in the [background-simulations](../background-simulations/README.md) directory. **Determining the best way to handle the BG is one of the main challenges of DC5**, and we strongly encourage the development of new and improved approaches.
+For DC5, we provide smooth BG models that can be used directly in fits to the mock data, together with recommendations for treating the BG in different types of analyses. The BG models are constructed from the detailed BG simulations, which are described in the [background-simulations](../background-simulations/README.md) directory. The astrophysical sources are modeled using the starting source catalog, as described [below](#astrophysical-sources-starting-source-catalog). **Determining the best way to handle the BG is one of the main challenges of DC5**, and we strongly encourage the development of new and improved approaches.
 
 ## Background Components
 The BG models are provided separately for each of the following components:
@@ -42,6 +42,11 @@ In general, we recommend including each BG component in the fit as a template wi
 | 1809 keV line | <sup>26</sup>Al |
 
 For each energy range, one model is provided per BG component.
+
+## Astrophysical Sources: Starting Source Catalog
+The astrophysical sources are modeled using the starting source catalog, which is distributed through HEASARC together with the other DC5 data products (see [data-products](../data-products/README.md)). The catalog is an [astromodels](https://astromodels.readthedocs.io/en/latest/) YAML file that specifies the position, spatial model, and spectral model of each source. Some of the spectral models are defined by tabulated spectral files (.dat), which are referenced in the YAML file. The catalog can be loaded with astromodels and used as the sky model in cosipy, where the source models are convolved with the instrument response and fit together with the BG models.
+
+The catalog is intended to mimic an initial model of the COSI sky based on prior knowledge from other instruments. By design, it is incomplete and imperfect with respect to the contents of the mock dataset. For example, some spectral models may be inaccurate, some cataloged sources may not be present in the data, and some sources in the data may be missing from the catalog. The catalog should therefore be used as a starting point, and refined based on the data.
 
 
 ## Data-Driven Background Estimation
