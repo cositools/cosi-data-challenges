@@ -1,7 +1,7 @@
 # Background Models and Analysis Recommendations
 
 ### Overview
-The MeV band is characterized by a high instrumental background (BG), which arises mainly from the activation of the detector and spacecraft materials by cosmic rays and trapped particles, followed by radioactive decay. An accurate understanding of the BG is therefore essential for COSI science analyses, particularly when the BG cannot be reliably estimated directly from the data. This is the case, for example, for diffuse continuum emission and for line signals that coincide with instrumental BG lines (e.g. the 511 keV line).
+The MeV band is characterized by high backgrounds (BGs). The total BG includes an instrumental component, which arises mainly from the prompt and delayed (activation) emission produced by the interactions of cosmic rays and trapped particles with the instrument and spacecraft, as well as astrophysical components, including the extragalactic gamma-ray background (EGB), albedo photons from the Earth's atmosphere, and the Galactic diffuse continuum emission. The EGB dominates the BG at low energies (below ~660 keV), while delayed activation from cosmic-ray primaries and albedo photons dominate at higher energies (see [background-simulations](../background-simulations/README.md)). An accurate understanding of the BG is essential for COSI science analyses, particularly when the BG cannot be reliably estimated directly from the data. This is the case, for example, for diffuse continuum emission and for line signals that coincide with instrumental BG lines (e.g. the 511 keV line).
 
 For DC5, we provide smooth BG models that can be used directly in fits to the mock data, together with recommendations for treating the BG in different types of analyses. The BG models are constructed from the detailed BG simulations, which are described in the [background-simulations](../background-simulations/README.md) directory. **Determining the best way to handle the BG is one of the main challenges of DC5**, and we strongly encourage the development of new and improved approaches.
 
@@ -10,15 +10,15 @@ The BG models are provided separately for each of the following components:
 
 | Component | Description |
 | --- | --- |
-| Extragalactic gamma-ray background (EGB) | Diffuse cosmic gamma-ray emission |
-| Galactic diffuse continuum emission | Diffuse emission from cosmic-ray interactions in the Galaxy |
-| Albedo photons | Gamma-ray emission from cosmic-ray interactions in the Earth's atmosphere |
-| Albedo cosmic rays | Instrumental BG induced by secondary (albedo) particles from the atmosphere |
-| Primary positrons | Instrumental BG induced by primary cosmic-ray positrons |
-| Other instrumental components | All other instrumental BG induced by primary cosmic rays |
-| SAA protons | Delayed instrumental BG from activation by trapped protons during passages through the South Atlantic Anomaly (SAA) |
+| Extragalactic gamma-ray background (EGB) | Isotropic cosmic diffuse gamma-ray emission |
+| Galactic diffuse continuum emission | Diffuse continuum emission from cosmic-ray interactions with the interstellar gas and radiation fields, dominated by inverse Compton emission |
+| Albedo photons | Gamma rays produced by cosmic-ray interactions in the Earth's atmosphere |
+| Albedo cosmic rays | Prompt and delayed instrumental emission induced by albedo (secondary) protons, electrons, positrons, and neutrons from the Earth's atmosphere |
+| Primary positrons | Prompt and delayed instrumental emission induced by primary cosmic-ray positrons |
+| Other instrumental components | Prompt and delayed instrumental emission induced by primary cosmic-ray protons, alpha particles, and electrons |
+| SAA protons | Delayed instrumental emission from the activation of the instrument and spacecraft by trapped protons during passages through the South Atlantic Anomaly (SAA). Events recorded during the SAA passages themselves are removed. |
 
-The EGB and the Galactic diffuse continuum emission are astrophysical in origin. We refer to them as BG components because they constitute BG emission for many analyses, although they are scientifically interesting in their own right (see the Galactic and Extragalactic Data Challenges).
+We refer to all of these components as BGs because they constitute BG emission for many astrophysical analyses, although each component is scientifically interesting in its own right.
 
 ## Background Models
 Two versions of the BG models are provided:
@@ -30,7 +30,7 @@ Note that the BG models are derived from the same simulations that were used to 
 
 In general, we recommend including each BG component in the fit as a template with a free normalization. Recommendations for specific types of analyses are given [below](#analysis-recommendations).
 
-**Files:** The BG models are distributed through HEASARC, together with the other DC5 data products (see [data-products](../data-products/README.md)). The models are binned in Galactic coordinates and are organized by analysis energy range, matching the respective response files:
+**Files:** The BG models are distributed through HEASARC, together with the other DC5 data products (see [data-products](../data-products/README.md)). The models are binned in Galactic coordinates and are organized by analysis energy range:
 
 | Energy range | Corresponding science case |
 | --- | --- |
@@ -59,8 +59,7 @@ The recommended BG treatment depends on the source class and the analysis object
   <summary>Transients (e.g. GRBs and magnetar bursts)</summary>
 
 - The BG can be estimated directly from the data, using time intervals before and after the transient (see the transient background estimation notebook).
-- This is generally the most straightforward case, since the BG is approximately constant over the short duration of a burst.
-- The BG intervals should be close in time to the transient, but should not contain any transient emission. Note that the BG varies along the orbit (e.g. with the geomagnetic cutoff), and that the pointing changes during slews.
+- The BG intervals should be close in time to the transient, but should not contain any transient emission. Note that the BG rate varies along the orbit (e.g. with the geomagnetic cutoff).
 
 </details>
 
@@ -69,16 +68,15 @@ The recommended BG treatment depends on the source class and the analysis object
 
 - The BG can be estimated directly from the data, using energy intervals adjacent to the line of interest (see the line background estimation notebook).
 - Alternatively, the BG models can be used, with the normalization of each component left free in the fit.
-- Comparing the two approaches provides a useful consistency check.
 
 </details>
 
 <details>
   <summary>Line emission with a corresponding instrumental line (e.g. 511 keV)</summary>
 
-- The standard data-driven line BG estimation cannot be applied, since the instrumental BG contains emission at (or near) the same energy as the astrophysical signal.
-- BG templates should be used, with the normalizations of the BG components left free in the fit.
-- The BG may need to be further constrained through a combination of template fitting and data-driven techniques, e.g. by exploiting the distribution of the BG in the Compton data space (CDS) and in the spacecraft frame, as well as its time variability.
+- The standard data-driven line BG estimation cannot be applied, since the instrumental BG contains a line at the same energy as the astrophysical signal.
+- The BG models should be used, with the normalization of each component left free in the fit.
+- A combination of template fitting and data-driven BG estimation techniques will likely be needed.
 - The impact of BG model uncertainties on the results should be assessed.
 
 </details>
@@ -87,7 +85,7 @@ The recommended BG treatment depends on the source class and the analysis object
   <summary>Continuum point sources</summary>
 
 - The BG models can be used, with the normalization of each component left free in the fit.
-- The BG can also be estimated from the data, e.g. with a generalized on–off method, in which the source-dominated region is masked in the CDS and the missing BG distribution is reconstructed (see the continuum background estimation notebook). Note that the extended tail of COSI's angular resolution measure (ARM) distributes source events over a large fraction of the CDS, which makes it difficult to define a region that is entirely free of source contamination, especially in the presence of neighboring sources.
+- The BG can also be estimated from the data, e.g. with a generalized on–off method, in which the source-dominated region is masked in the Compton data space (CDS) and the missing BG distribution is reconstructed (see the continuum background estimation notebook). Note that the extended tail of COSI's angular resolution measure (ARM) distributes source events over a large fraction of the CDS, which makes it difficult to define a region that is entirely free of source contamination, especially in the presence of neighboring sources.
 - Nearby sources should be included in the model (e.g. based on the starting source catalog).
 
 </details>
@@ -96,7 +94,7 @@ The recommended BG treatment depends on the source class and the analysis object
   <summary>Diffuse continuum emission</summary>
 
 - This is the most challenging case, since the signal is spread over a large fraction of the sky and cannot easily be separated from the BG using data-driven methods.
-- The BG models should be used for the instrumental and albedo components. The broad diffuse components (e.g. the Galactic diffuse continuum and the EGB) are strongly correlated in the fit, and their separation requires care.
+- The BG models should be used, with the normalization of each component left free in the fit. Broad components such as the Galactic diffuse continuum emission, the EGB, and albedo photons have similar distributions in the CDS, and so their normalizations are strongly correlated in the fit.
 - The impact of BG model uncertainties on the results should be assessed.
 
 </details>

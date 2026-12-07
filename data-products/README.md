@@ -37,25 +37,6 @@ The DC5 data products are distributed through the NASA High Energy Astrophysics 
 
 > **Placeholder:** Detailed instructions for accessing the DC5 data products through HEASARC will be added here.
 
-<details>
-  <summary>Accessing data from previous Data Challenges (Wasabi)</summary>
-
-The data products from previous Data Challenges (DC2–DC4) are hosted on [Wasabi](https://console.wasabisys.com/file_manager/cosi-pipeline-public?region=us-west-1), and they can be downloaded using the command below:
-<pre>
-AWS_ACCESS_KEY_ID=GBAL6XATQZNRV3GFH9Y4 AWS_SECRET_ACCESS_KEY=GToOczY5hGX3sketNO2fUwiq4DJoewzIgvTCHoOv aws s3api get-object  --bucket cosi-pipeline-public --key full/path/your_file --endpoint-url=https://s3.us-west-1.wasabisys.com your_file
-</pre>
-Note that you must replace 'full/path/your_file' (after '--key') and 'your_file' (at the end) with the actual path and file name. The paths and file names for previous releases are given on the respective release pages (see [Releases](../README.md#releases)).
-
-Alternatively, cosipy has a utility function that can be used for downloading files. Many of the example Jupyter notebooks use this method to access the relevant data. The usage is as follows:
-<pre>
-from cosipy.util import fetch_wasabi_file
-  
-fetch_wasabi_file('full/path/wasabi/file')
-</pre>
-Note that an error will be raised if the file already exists. To overwrite the existing file, pass the keyword ``override=True``.   
-
-</details>
-
 ### Mock Dataset
 
 The DC5 mock dataset is intended to mimic the real flight data for 3 months of observations. It includes the emission from all simulated astrophysical sources together with the full background. **DC5 is a blind challenge, and so no information about the simulated sources is provided** (other than the trigger times of the bursts, which are given in the GRB tab of the [Data Challenges](../README.md#data-challenges) section). Note that the simulated sky is not intended to be complete, i.e. we did not attempt to include every source expected to be detected by COSI.
@@ -97,8 +78,6 @@ extended_source_response_Al26_merged.h5.gz <br />
 extended_source_response_Ti44_merged.h5.gz <br />
 extended_source_response_Fe60_low_merged.h5.gz <br />
 extended_source_response_Fe60_high_merged.h5.gz <br />
-
-Note: These file names will be updated to match the corresponding file names in HEASARC.
 </details>
 
 <details>

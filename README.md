@@ -80,8 +80,6 @@ Note that the simulated sky is not intended to be complete. While the mock datas
 
 **Unblinding:** The true input models of the mock dataset will be made publicly available six months after the release of DC5. In the meantime, participants who would like to compare their results with the true input models may request them from the Data Challenges team lead (see [Getting Help](#getting-help)).
 
-**Response file names:** The response file names listed in the tabs below will be updated to match the corresponding file names in HEASARC.
-
 **Example notebooks:** We have created example Jupyter notebooks demonstrating some of the basic tools needed to complete the Data Challenges. They are available as part of the cosipy release and are listed below. If you haven't worked with Jupyter before, you can find some help [here](cosipy-intro/notebook_help.md). <br /> 
 
 Example 1: [dataIO](https://github.com/cositools/cosipy/tree/main/docs/tutorials/DataIO/DataIO_example.ipynb) <br />
@@ -294,9 +292,10 @@ The DC5 mock dataset may or may not contain a DM signal. Whether a DM signal is 
 - If no signal is found, constrain DM properties, such as the annihilation cross section or decay rate
 - Assess the impact of background modeling uncertainties on DM searches
 
-**The challenges will use the following detector response files:** <br />
+**The challenges will use the following detector response file:** <br />
 - ResponseContinuum.o3.e100_10000.b10log.s10396905069491.m2284.filtered.nonsparse.binnedimaging.imagingresponse.h5 <br />
-- extended_source_response_continuum_merged.h5.gz <br />
+
+Note: Searches for DM line signals may require a different response, and determining the appropriate response is part of the challenge.
   
 </details>
 
