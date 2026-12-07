@@ -161,8 +161,8 @@ GRBs:
 Magnetar bursts:
 - t = 1835488380.0 s
 - t = 1835488530.0 s
-- t = 1835533723.5 s
-- t = 1835640345.0 s
+- t = 1835533723.498 s
+- t = 1835640345.022513 s
 
 No other information about the bursts (e.g. positions, durations, spectra, or polarization) is provided.
 
