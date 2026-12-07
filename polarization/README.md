@@ -1,6 +1,6 @@
 # Polarization       
 
-Polarization, which describes the alignment of photons' electric field vectors, can be used to probe the emission processes of astrophysical sources. As a Compton telescope, COSI is inherently sensitive to gamma-ray linear polarization. Data Challenge 4 includes versions of all three approaches of measuring polarization with COSI: the maximum likelihood method, azimuthal scattering angle distribution (ASAD) method, and Stokes parameters method.  
+Polarization, which describes the alignment of photons' electric field vectors, can be used to probe the emission processes of astrophysical sources. As a Compton telescope, COSI is inherently sensitive to gamma-ray linear polarization. The Data Challenges include versions of all three approaches of measuring polarization with COSI: the maximum likelihood method, azimuthal scattering angle distribution (ASAD) method, and Stokes parameters method.  
 
 The sensitivity of the ASAD and Stokes parameters methods is limited because only one parameter in the Compton data space is used, the scattered photon direction. However, COSI also measures the energy and Compton scattering angle of each photon, and the scattering direction is dependent on the photon energy and Compton scattering angle. We lose information by only fitting the azimuthal scattering angle, making the fit less sensitive than COSI's measurements allow. The analysis can be made more sensitive by performing a maximum likelihood polarization fit in the Compton data space ([Krawczynski, 2011](https://ui.adsabs.harvard.edu/abs/2011APh....34..784K/abstract), [Lowell et al., 2017](https://ui.adsabs.harvard.edu/abs/2017ApJ...848..120L/abstract)).  
 
@@ -82,14 +82,14 @@ A 100% linearly polarized beam can be visualized as the sum of electric field ve
 
 $$\large \Pi = \frac{\sqrt{Q^2 + U^2}}{I}, \quad \eta_0 = \frac{1}{2} \tan_2^{-1}\left(\frac{U}{Q}\right)$$
 
-Here, $\large \eta_0$ may be defined according to the [IAU convention](https://lambda.gsfc.nasa.gov/product/about/pol_convention.html) or another specified reference system; $\large tan_2^{-1}$ is the arctan2 is the angle (in radians), with $\large -\pi <\eta \leq \pi$, defined from the the positive x-axis ($\large Q>0$).
+Here, $\large \eta_0$ may be defined according to the [IAU convention](https://lambda.gsfc.nasa.gov/product/about/pol_convention.html) or another specified reference system; $\large tan_2^{-1}$ is the arctan2 is the angle (in radians), with $\large -\pi <\eta \leq \pi$, defined from the positive x-axis ($\large Q>0$).
 
 ### Superposition principle 
 The superposition principle states that when multiple waves overlap, the resulting wave is the sum of the individual contributions. In the context of linear polarization, this principle applies to the Stokes parameters $\large I$, $\large Q$, and $\large U$. When studying a polarized source over an unpolarized background, the superposition principle allows us to separate the polarized signal from the unpolarized contributions, as the background adds only to $\large I$, and not to $\large Q$ or $\large U$.
 
 This principle is particularly important when addressing spurious polarization introduced by instrumental effects. Instruments can induce false polarization signals, even when observing unpolarized sources. To correct for this, we can simulate the detector’s response to an unpolarized source under identical exposure conditions as the real observation. By applying the superposition principle, the simulated spurious Q and U components can be subtracted from the observed data, effectively isolating the true polarization of the astrophysical source. This correction is critical for ensuring the accuracy of polarization measurements, particularly when considering short exposure which are more affected by the orientation of the spacecraft at that time.
 
-$$\large Q_{src} = Q_{obs} - Q_{sim}, ~~~~ U_{src} = U_{obs} - Q_{sim},$$
+$$\large Q_{src} = Q_{obs} - Q_{sim}, ~~~~ U_{src} = U_{obs} - U_{sim},$$
 
 ### Photon-based pseudo-Stokes parameters
 In implementing this pipeline, we adopt the formalism outlined in [Kislat et al., 2015](https://arxiv.org/abs/1409.6214) and follow the computational framework provided by the _ixpeobssim_ software, as described in ([Baldini et al., 2023](https://arxiv.org/abs/2203.06384)).
