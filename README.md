@@ -422,6 +422,6 @@ Previous, current, and planned releases are summarized below (click to expand):
 
 ## Citing 
 If you make use of any of the data products from the COSI Data Challenges in a publication, please provide a link to this page and cite the following:
-1. The COSI Data Challenges paper: Karwin et al. 2026 (arXiv link to be added)
-2. The Zenodo release of the COSI Data Challenges: Karwin et al. 2026, https://doi.org/10.5281/zenodo.20602657
-3. The cosipy analysis library: [Martinez-Castellanos et al. 2023](https://pos.sissa.it/444/858) 
+1. The COSI Data Challenges paper: Karwin+26 (arXiv link to be added)
+2. The Zenodo release of the COSI Data Challenges: [Karwin+26](https://doi.org/10.5281/zenodo.20602657)
+3. The cosipy analysis library: [Martinez-Castellanos+23](https://pos.sissa.it/444/858) 
