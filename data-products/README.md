@@ -16,7 +16,7 @@ The simulations employ [MEGAlib](https://github.com/zoglauer/megalib) (*develop-
 
 For the source simulations (with *cosima*) we use the COSISMEX.sim.geo.setup version of the mass model. For the event reconstruction (with *revan*) we use the COSISMEX.analysis.geo.setup version of the mass model. The primary difference between the two mass models is how they handle the detector resolution and response. The simulation model uses a 2048-strip detector, which allows for the simulations to track the photon and particle interactions with very high precision, thus resulting in an idealized depth and energy resolution. In contrast, the analysis model employs a 64-strip detector that reflects actual hardware performance, incorporating measured energy and depth resolution. Since detector effects and hit clustering are applied in *revan*, using the analysis model ensures that the detector response is accurately represented. 
 
-We simulate energies between 100 keV - 10 MeV. Note that COSI's nominal energy range is 200 keV - 5 MeV, but we used an upper bound of 10 MeV in order to account for energy dispersion. Earth occultation is accounted for in the simulations by blocking all photons with arrival directions beyond $\mathrm{\sim 113^\circ}$ of the Earth zenith (see [here](../earth-occultation/README.md) for more details). Events that occur during the passage of the South Atlantic Anomaly (SAA) are removed. We only select photons corresponding to Compton events. The full configuration files used for the event reconstruction (with *revan*) and extracting the data (with *mimrec*) can be found [here](https://github.com/cositools/cosi-sim/tree/main/cosi_sim/Input_Files/Configuration_Files/Data_Challenges/Data_Challenge_3) (note that the configuration files used for the DC4 and DC5 simulations are the same as for DC3). 
+We simulate energies between 100 keV - 10 MeV. Note that COSI's nominal energy range is 200 keV - 5 MeV, but we used an upper bound of 10 MeV in order to account for energy dispersion. Earth occultation is accounted for in the simulations by blocking all photons with arrival directions beyond $\mathrm{\sim 113^\circ}$ of the Earth zenith (see [here](../earth-occultation/README.md) for more details). Events that occur during the passage of the South Atlantic Anomaly (SAA) are removed. We only select photons corresponding to Compton events. The full configuration files used for the event reconstruction (with *revan*) and extracting the data (with *mimrec*) can be found [here](https://github.com/cositools/cosi-sim/tree/main/cosi_sim/Input_Files/Configuration_Files/Data_Challenges/Data_Challenge_3). 
 
 ### Computing Resources
 <div align="center">
@@ -29,13 +29,13 @@ Simulations for the COSI Data Challenges are run on high performance computing c
 The simulations employ [MEGAlib](https://github.com/zoglauer/megalib) via the Python-based COSI simulation pipeline, [cosi-sim](https://github.com/cositools/cosi-sim). Details regarding the specific MEGAlib version and configuration files are specified above. Model inputs for the simulations and the corresponding Data Challenges come from the COSI science team. All of the models used for past Data Challenges can be found in the source library of the cosi-sim tools ([link](https://github.com/cositools/cosi-sim/tree/main/cosi_sim/Source_Library)).  
 
 ### Data Format
-The data are provided in FITS file format, which contains all of the photon information for each reconstructed event. If you are unfamiliar with analysis of Compton data, we highly recommend reading the introduction page [here](../Compton-telescope-data-analysis-intro/README.md), which covers some of the fundamental topics. In short, the data for each reconstructed photon event is described in terms of four axes: energy, time, Compton scattering angle (&phi;), and event circle axis (&psi; &chi;). For Compton data, photons occupy what is known as the Compton data space, which is a 3-dimensional space defined by the axes &phi;, &psi;, and &chi;, where &psi; and &chi; are the angles defining the vector that points from the location of the second detector hit to the location of the first detector hit. A reconstructed photon event corresponds to a so-called event circle on the sky, where the axis of the circle is given by the &psi; &chi; vector, and the radius of the circle is given by the Compton scattering angle &phi;. For the actual data analysis, &psi; and &chi; are defined using a healpix grid, allowing us to reduce this to a single dimension (&psi; &chi;), i.e. the healpix pixel number.  
+The event data are provided in FITS file format, which contains all of the photon information for each reconstructed event. If you are unfamiliar with analysis of Compton data, we highly recommend reading the introduction page [here](../Compton-telescope-data-analysis-intro/README.md), which covers some of the fundamental topics. In short, the data for each reconstructed photon event is described in terms of four axes: energy, time, Compton scattering angle (&phi;), and event circle axis (&psi; &chi;). For Compton data, photons occupy what is known as the Compton data space, which is a 3-dimensional space defined by the axes &phi;, &psi;, and &chi;, where &psi; and &chi; are the angles defining the vector that points from the location of the second detector hit to the location of the first detector hit. A reconstructed photon event corresponds to a so-called event circle on the sky, where the axis of the circle is given by the &psi; &chi; vector, and the radius of the circle is given by the Compton scattering angle &phi;. For the actual data analysis, &psi; and &chi; are defined using a healpix grid, allowing us to reduce this to a single dimension (&psi; &chi;), i.e. the healpix pixel number.  
 
 ### Accessing the Data
 
-**DC5 is distributed through the NASA High Energy Astrophysics Science Archive Research Center ([HEASARC](https://heasarc.gsfc.nasa.gov/)).** This is the first time that COSI data products are distributed through HEASARC, and it serves as a test run for how COSI data will be distributed to the community after launch. All DC5 data products, including the mock dataset, orientation files, response files, background files, and background models, are provided in FITS format.
+The DC5 data products are distributed through the NASA High Energy Astrophysics Science Archive Research Center ([HEASARC](https://heasarc.gsfc.nasa.gov/)). They include the mock dataset, the spacecraft orientation files, the instrument response files, the background models, and the starting source catalog. Most data products are provided in FITS format, while a few use other standard formats (e.g. HDF5 for the background models and YAML for the source catalog).
 
-> **Placeholder:** Detailed instructions for accessing the DC5 data products through HEASARC, including the archive location, file organization, and download instructions, will be added here.
+> **Placeholder:** Detailed instructions for accessing the DC5 data products through HEASARC will be added here.
 
 <details>
   <summary>Accessing data from previous Data Challenges (Wasabi)</summary>
@@ -58,26 +58,24 @@ Note that an error will be raised if the file already exists. To overwrite the e
 
 ### Mock Dataset
 
-For DC5 we have produced a single blind mock dataset (one hidden astrophysical universe), intended to mimic the real flight data for 3 months of observations. The mock dataset includes all astrophysical sources plus the total background. **Since DC5 is blind, no information about the sources in the mock dataset is provided.** The true input models will be released after the challenge.
+The DC5 mock dataset is intended to mimic the real flight data for 3 months of observations. It includes the emission from all simulated astrophysical sources together with the full background. **DC5 is a blind challenge, and so no information about the simulated sources is provided** (other than the trigger times of the bursts, which are given in the GRB tab of the [Data Challenges](../README.md#data-challenges) section). For the Dark Matter challenge, a second version of the mock dataset is provided. One of the two datasets contains a dark matter signal and the other does not; otherwise, they are identical.
 
-For the Dark Matter challenge, a second version of the mock dataset is provided. One of the two datasets contains a dark matter signal and the other does not. Otherwise, the two datasets are identical. See the Dark Matter tab in the [Data Challenges](../README.md#data-challenges) section for details.
+> **Placeholder:** The file names and organization of the mock datasets on HEASARC will be added here.
 
-We also provide a starting source catalog (an astromodels yaml file) containing our best initial guess of the astrophysical sources. It is not in perfect agreement with the mock dataset, which mimics the analysis of real flight data (see the [Data Challenges](../README.md#data-challenges) section).
+### Starting Source Catalog
 
-> **Placeholder:** The file names and organization of the mock datasets and the starting source catalog on HEASARC will be added here.
+As a starting point for the analysis, we provide a source catalog in the form of an [astromodels](https://astromodels.readthedocs.io/en/latest/) YAML file. It contains our best initial estimate of the astrophysical sources in the COSI sky, based on prior knowledge from other instruments. The catalog is intentionally not a perfect description of the mock dataset, which mimics the analysis of the real flight data (see the [Data Challenges](../README.md#data-challenges) section).
 
-The data analysis also requires spacecraft orientation files and response files. Information for these files is provided in the tabs below. For reference, the individual background simulation files that make up the background in the mock dataset are also available, as specified in the *Background Files* tab. The background models are described in the [background-models](../background-models/README.md) directory.
+### Additional Files
 
-The orientation files, response files, and background files are the same as for DC4, but they are now provided in a different format (FITS), and they are distributed through HEASARC. The file names listed below are those of the DC4 versions, for reference. 
+The data analysis also requires spacecraft orientation files, response files, and background models. Information for these files is provided in the tabs below. 
 
 <details>
   <summary>Orientation Files</summary>
   
-DC5 uses the same orientation files as DC4 (which are the same as for DC3, with the keyword "EN" added to the end of the files, for compatibility with the cosipy spacecraft class). Note that the orientation files have a known issue related to Earth's rotation, as described in the [Known Caveats and Limitations](../README.md#known-caveats-and-limitations) section. <br />
+Spacecraft orientation files are provided with 1 second and 15 second time binning. Note that the orientation files have a known limitation related to Earth's rotation, as described in the [Known Caveats and Limitations](../README.md#known-caveats-and-limitations) section. 
 
-DC4 files: <br />
-DC4_final_530km_3_month_with_slew_1sbins_GalacticEarth_SAA.fits <br />
-DC4_final_530km_3_month_with_slew_15sbins_GalacticEarth_SAA.fits <br /> 
+> **Placeholder:** The orientation file names on HEASARC will be added here.
 </details>
 
 <details>
@@ -102,22 +100,8 @@ extended_source_response_Fe60_high_merged.h5.gz <br />
 </details>
 
 <details>
-  <summary>Background Files</summary>
+  <summary>Background Models</summary>
   
-Details of the background simulations can be found [here](../background-simulations/README.md). The background in the DC5 mock dataset is the same as for DC4. The individual components are listed below. For convenience, we also provide the total background file. Note that the background models that should be used for the analysis are described in the [background-models](../background-models/README.md) directory.
-
-DC4 background files (as included in the DC4 and DC5 mock datasets): <br />
-Total_DC4_BG_3months_unbinned_data_filtered_with_SAAcut_withSAAbck.fits.gz <br />
-SecondaryPositrons_3months_unbinned_data_filtered_with_SAAcut.fits.gz <br />
-SAA_3months_unbinned_data_filtered_with_SAAcut_statreduced_akaHEPD01result.fits.gz <br />
-AlbedoPhotons_WithDetCstunbinned_data_filtered_with_SAAcut.fits.gz <br />
-SecondaryProtons_WithDetCstunbinned_data_filtered_with_SAAcut.fits.gz <br />
-AlbedoNeutrons_WithDetCstunbinned_data_filtered_with_SAAcut.fits.gz <br />
-PrimaryPositrons_WithDetCstunbinned_data_filtered_with_SAAcut.fits.gz <br />
-PrimaryElectrons_WithDetCstunbinned_data_filtered_with_SAAcut.fits.gz <br />
-PrimaryAlphas_WithDetCstunbinned_data_filtered_with_SAAcut.fits.gz <br />
-PrimaryProtons_WithDetCstunbinned_data_filtered_with_SAAcut.fits.gz <br />
-CosmicPhotons_3months_unbinned_data_filtered_with_SAAcut.fits.gz <br />
-GalTotal_SA100_F98_3months_unbinned_data_filtered_with_SAAcut.fits.gz <br />
-SecondaryElectrons_3months_unbinned_data_filtered_with_SAAcut.fits.gz <br />
+The background models are described in detail in the [background-models](../background-models/README.md) directory. They are provided in HDF5 format, organized by analysis energy range (continuum, 1157 keV, 1173 keV, 1333 keV, and 1809 keV), with one file per background component (EGB, Galactic diffuse emission, albedo photons, albedo cosmic rays, primary positrons, other instrumental components, and SAA protons). For example: <br />
+BG_1809keV/1809keV_DC5_galactic_AlbedoPhotons_smoothed_fwhm_10.0deg.hdf5 <br />
 </details>

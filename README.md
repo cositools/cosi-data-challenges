@@ -32,26 +32,25 @@ Welcome to the fifth COSI Data Challenge (DC5)! The COSI Data Challenges are rel
    - Excellent training for the science team in preparation for the first analyses after launch
    - Public releases help with community building before COSI data are released
 
-DC5 is the final Data Challenge before launch. **The objective of DC5 is to move beyond pipeline validation toward a realistic end-to-end science exercise.** The key developments for DC5 are:
+DC5 is the final Data Challenge before launch, and it is designed as a realistic, end-to-end science exercise. As with the real flight data, the astrophysical content of the DC5 dataset is not known in advance. Participants must determine which sources are present and characterize them, using the instrument response, the spacecraft orientation, background models, and a starting source catalog based on prior knowledge of the MeV sky. The main features of DC5 are:
 
-1. **Provide background models and analysis prescriptions:** Establish recommended and documented procedures for using the background models and data-driven background estimation techniques in different types of COSI analyses (see [background-models](background-models/README.md)).
-2. **Distribute DC5 through NASA HEASARC:** Test the infrastructure required to distribute COSI data products.
-3. **Create a hidden astrophysical "universe":** The DC5 mock dataset is blind. The true source content is known only to the small group that constructed it, and it will be revealed after the challenge.
-4. **Develop the team's source-catalog workflow:** Learn how the science team will coordinate the construction and maintenance of a COSI source catalog.
-5. **Build and characterize the astrophysical sky:** Determine what astrophysical emission is actually present in the mock dataset.
+- **A blind mock dataset:** The DC5 mock dataset contains a hidden realization of the MeV sky. No information about the simulated sources is provided, other than the trigger times of the bursts.
+- **Background models and analysis recommendations:** For the first time, background models are provided that can be used directly in fits to the data, together with recommended procedures for treating the background in different types of analyses (see [background-models](background-models/README.md)).
+- **Distribution through NASA HEASARC:** The DC5 data products are distributed through the NASA High Energy Astrophysics Science Archive Research Center ([HEASARC](https://heasarc.gsfc.nasa.gov/)), as the COSI flight data will be after launch.
+- **Building a source catalog:** DC5 provides an opportunity to develop the procedures for constructing, validating, and maintaining a COSI source catalog.
 
 ## Getting Started 
 The only software requirement for DC5 is [cosipy](https://github.com/cositools/cosipy/tree/main). A general introduction to cosipy, including installation instructions, can be found in the [cosipy-intro](cosipy-intro/README.md) directory. For a general introduction to analyzing data from Compton telescopes, see [Compton-telescope-data-analysis-intro](Compton-telescope-data-analysis-intro/README.md). Note that cosipy is part of the larger COSITools, which is a broad collection of COSI data analysis tools, documentation, and verification datasets. COSITools can be installed by following the installation instructions [here](https://github.com/cositools/cosi-setup). This also includes MEGAlib, which is the main software program used for running simulations. However, unless you need MEGAlib and/or COSITools for other reasons, we highly recommend installing only cosipy.    
 
-This year's Data Challenge is based on a single blind mock dataset (one hidden astrophysical universe) intended to mimic the real flight data. The mock dataset is simulated using 3 months of exposure time, for an equatorial orbit at an altitude of 530 km, with a pointing that rocks between $\pm 22^\circ$ from the Earth zenith. The observation setup, instrument response, orientation files, and background simulations are the same as for DC4. **Unlike previous Data Challenges, no information about the sources in the mock dataset is provided.** Instead, we provide a starting source catalog with our best initial guess of the astrophysical sky, which will not perfectly match the mock data. Participants must determine the astrophysical content of the data themselves, just as they will for the real flight data.
+DC5 is based on a mock dataset intended to mimic the real flight data. The mock dataset is simulated using 3 months of exposure time, for an equatorial orbit at an altitude of 530 km, with a pointing that rocks between $\pm 22^\circ$ from the Earth zenith. It includes the emission from all simulated astrophysical sources together with the full background. Details of the simulations and the data products are provided in the [data-products](data-products/README.md) directory.
 
-**DC5 is distributed through the NASA High Energy Astrophysics Science Archive Research Center ([HEASARC](https://heasarc.gsfc.nasa.gov/)).** This is the first time that COSI data products are distributed through HEASARC, and it serves as a test run for how COSI data will be distributed to the broader community after launch. All DC5 data products, including the mock dataset, orientation files, response files, background files, and background models, are provided in FITS format. Details of the simulations, the data products, and instructions for accessing them through HEASARC can be found in the [data-products](data-products/README.md) directory. 
+The DC5 data products are distributed through HEASARC. They include the mock dataset, the spacecraft orientation files, the instrument response files, the background models, and a starting source catalog. Most data products are provided in FITS format, while a few use other standard formats (e.g. HDF5 for the background models and YAML for the source catalog). Instructions for accessing the data are given in the [data-products](data-products/README.md) directory. 
 
-The high-level goals for DC5 were provided by the COSI science teams. There are challenges for the different science groups: GRBs, Positrons, Nucleosynthesis, Galactic, Extragalactic, and Dark Matter. These are described in the [Data Challenges](#data-challenges) section below.  
+The challenges are organized by science topic: Positrons, Nucleosynthesis, GRBs, Galactic, Extragalactic, and Dark Matter. The goals for each topic were defined by the corresponding COSI science groups, and they are described in the [Data Challenges](#data-challenges) section below.  
 
 Users are encouraged to post feedback on the [Discussions](https://github.com/cositools/cosi-data-challenges/discussions) page. This can include solutions to specific challenges, questions, issues, etc.
 
-In summary, to get started with DC5, install cosipy, familiarize yourself with the [data-products](data-products/README.md) and the [background models and analysis prescriptions](background-models/README.md), and then start working through the [Data Challenges](#data-challenges), as described below. 
+In summary, to get started with DC5, install cosipy, familiarize yourself with the [data-products](data-products/README.md) and [background-models](background-models/README.md) pages, and then start working through the [Data Challenges](#data-challenges) described below. 
 
 ## System Requirements
 We have made substantial efforts to optimize cosipy for accessibility and performance. However, due to the high-dimensional instrument response and the computational demands of full analyses, running the complete Data Challenge workflows and achieving COSI's full analysis potential will typically require access to a computing cluster or a high-performance workstation.
@@ -67,25 +66,22 @@ If you have issues with the code, please submit a new issue in the [cosipy](http
 - **[Introduction to Compton telescope data analysis](Compton-telescope-data-analysis-intro/README.md)**
 - **[Introduction to cosipy](cosipy-intro/README.md)**
 - **[Simplified 2D tutorials](https://github.com/israelmcmc/gammaraytoys/tree/main/docs/tutorials)** (from the **[Gamma-ray Toys](https://github.com/israelmcmc/gammaraytoys/tree/main)** repository)
-- **[Background models and analysis prescriptions](background-models/README.md)** (new for DC5)
+- **[Background models and analysis recommendations](background-models/README.md)**
 - **[Summary of background simulations](background-simulations/README.md)**
 - **[Dealing with Earth occultation](earth-occultation/README.md)** 
 - **[Introduction to polarization](polarization/README.md)** 
 - **[Introduction to image deconvolution](image_deconvolution/README.md)** 
 
 ## Data Challenges
-For DC5, we have produced a single blind mock dataset that mimics three months of real flight observations, including all astrophysical sources and the total background. The astrophysical content of the mock dataset is hidden: the number, locations, spectra, and other properties of the sources are not provided. The true input models will be released after the challenge, so that participants can verify their results. 
+DC5 is a blind challenge. The mock dataset contains a hidden realization of the MeV sky, and the number, positions, spectra, variability, and polarization of the simulated sources are not disclosed. Determining what the data contain is therefore a central part of the challenge, as it will be for the real flight data: which sources are detected, what their positions and morphologies are, how significant they are, and how well they are described by existing models. For the Dark Matter challenge, a second version of the mock dataset is provided, as described in the Dark Matter tab below.
 
-To provide a realistic starting point, we provide a starting source catalog (an astromodels yaml file) containing our best initial guess of the astrophysical sources in the COSI sky. This catalog is intentionally not in perfect agreement with the mock dataset: for example, some spectral models may be inaccurate, and some sources may be missing or not actually present. This mimics the analysis of real flight data, where we will begin with prior knowledge from previous missions, but will need to determine what the COSI data actually contain. In addition, a second version of the mock dataset is provided for the Dark Matter challenge, as described in the Dark Matter tab below. Information for accessing the data is available in the [data-products](data-products/README.md) directory.
+**Starting source catalog:** As a starting point, we provide a source catalog (in the form of an [astromodels](https://astromodels.readthedocs.io/en/latest/) YAML file) that contains our best initial estimate of the astrophysical sources in the COSI sky, based on prior knowledge from other instruments. The catalog is intentionally not a perfect description of the mock dataset. For example, some spectral models may be inaccurate, some cataloged sources may not be present in the data, and some sources in the data may be missing from the catalog. This mimics the situation expected after launch, where analyses will begin from existing knowledge of the MeV sky, but the COSI data themselves must establish what is actually present.
 
-Determining what is actually in the data is itself one of the main challenges of DC5. The COSI team will need to determine which components are detected, their locations and morphologies, their spectra and variability, and their statistical significance. As these results come together, DC5 is also an opportunity to develop the workflow that the science team will use to build and maintain a COSI source catalog after launch, including:
-- Creating an initial source catalog
-- Validating new source detections
-- Updating source parameters
-- Sharing catalog updates with the collaboration and communicating changes to analysts
-- Determining when an updated catalog becomes the recommended team-wide model
+**Building a source catalog:** Because each Compton event constrains the photon direction only to an event circle on the sky, the analysis of any individual source must account for the contributions from other sources. Results from different analyses therefore need to be combined into a common, consistent sky model. DC5 is an opportunity to develop the procedures needed to construct and maintain a COSI source catalog, including validating new detections, updating source parameters, and sharing updated models with other analysts.
 
-We have created example Jupyter notebooks demonstrating some of the basic tools needed to complete this year's Data Challenges. They are available as part of the cosipy release and are listed below. If you haven't worked with Jupyter before, you can find some help [here](cosipy-intro/notebook_help.md). <br /> 
+**Unblinding:** The true input models of the mock dataset will be made publicly available at the end of the challenge. In the meantime, participants who would like to compare their results with the true input models may contact the Data Challenges team.
+
+**Example notebooks:** We have created example Jupyter notebooks demonstrating some of the basic tools needed to complete the Data Challenges. They are available as part of the cosipy release and are listed below. If you haven't worked with Jupyter before, you can find some help [here](cosipy-intro/notebook_help.md). <br /> 
 
 Example 1: [dataIO](https://github.com/cositools/cosipy/tree/main/docs/tutorials/DataIO/DataIO_example.ipynb) <br />
 Example 2: [detector response](https://github.com/cositools/cosipy/blob/main/docs/tutorials/response/DetectorResponse.ipynb) <br />
@@ -106,7 +102,7 @@ Example 16: [Line background estimation](https://github.com/cositools/cosipy/blo
 Example 17: [Transient background estimation](https://github.com/cositools/cosipy/blob/main/docs/tutorials/background_estimation/transient_background/Transient_background_example.ipynb) <br />
 Example 18: [Sensitivity calculator](https://github.com/cositools/cosipy/tree/develop/docs/tutorials/spectral_fits/Sensitivity_calculator)
 
-As a very first step, try working through some of the example notebooks. We highly recommend starting with the [dataIO](https://github.com/cositools/cosipy/tree/main/docs/tutorials/DataIO) notebook, as it describes the general handling of COSI data and is needed for almost all other notebooks. The challenges for the different science topics are described below. You can start with whichever topic you are most interested in. The example notebooks demonstrate the basic tools needed to start on the respective challenges; however, new code and procedures may need to be implemented to achieve all goals with the DC5 data. 
+As a very first step, try working through some of the example notebooks. We highly recommend starting with the [dataIO](https://github.com/cositools/cosipy/tree/main/docs/tutorials/DataIO) notebook, as it describes the general handling of COSI data and is needed for almost all other notebooks. The challenges for the different science topics are described below, and you can start with whichever topic you are most interested in. The example notebooks demonstrate the basic tools needed to start on the respective challenges; however, new code and procedures may need to be developed to achieve all of the goals. 
 
 If you are interested in exploring other science models, you can use the source injector (see the source injector examples). If you are interested in getting more involved in cosipy development, see the [Known Caveats and Limitations](#known-caveats-and-limitations) section at the bottom of this page, as well as the bottom of the [cosipy-intro](cosipy-intro/README.md) page, which outlines some of the priority areas for the next stages of development. 
 
@@ -114,20 +110,80 @@ If you are interested in exploring other science models, you can use the source 
 cosipy supports both binned and unbinned analyses. The choice of which type of analysis to perform depends on the scientific objectives, and we leave this decision to the user. However, the memory and compute requirements of these analyses differ and may be a limitation for some users.
 
 **Configuration Files:** <br />
-For binned analyses, the data binning is configured via yaml files, as demonstrated in the [dataIO](https://github.com/cositools/cosipy/tree/main/docs/tutorials/DataIO) tutorial (and others). **The data binning must match the response binning, so the yaml configuration files must be updated accordingly when working with DC5 data.** The [detector response](https://github.com/cositools/cosipy/blob/main/docs/tutorials/response/DetectorResponse.ipynb) tutorial shows how to determine the response binning. The DC5 response files are the same as for DC4 (although they are now provided in a different format). The main difference compared with some of the older tutorials is that the $\phi$ binning is 6 degrees instead of 5 degrees. 
+For binned analyses, the data binning is configured via YAML files, as demonstrated in the [dataIO](https://github.com/cositools/cosipy/tree/main/docs/tutorials/DataIO) tutorial (and others). **The data binning must match the response binning, so the YAML configuration files must be set accordingly when working with the DC5 data.** The [detector response](https://github.com/cositools/cosipy/blob/main/docs/tutorials/response/DetectorResponse.ipynb) tutorial shows how to determine the response binning. Note that the Compton scattering angle ($\phi$) bins of the DC5 response files are 6 degrees wide, whereas some of the older tutorials use 5 degree bins. 
 
 **Orientation Files:** <br />
-DC5 uses the same spacecraft orientation files as DC4, with 1 second and 15 second time binning. The 1 second binning may be optimal for analyzing transients on short timescales, but in general the 15 second binning is sufficient and is considered the default. Note that the orientation files have a known issue related to Earth's rotation, as described in the [Known Caveats and Limitations](#known-caveats-and-limitations) section.
+Spacecraft orientation files are provided with 1 second and 15 second time binning. The 1 second binning may be optimal for analyzing transients on short timescales, but in general the 15 second binning is sufficient and is considered the default. Note that the orientation files have a known limitation related to Earth's rotation, as described in the [Known Caveats and Limitations](#known-caveats-and-limitations) section.
 
 **Background Modeling:** <br />
-The DC5 mock dataset includes all of the background components, which are the same as for DC4. Details of the background simulations can be found in the [background-simulations](background-simulations/README.md) directory. 
+The mock dataset includes all of the expected background components for COSI in low-Earth orbit, as described in the [background-simulations](background-simulations/README.md) directory. The background in the MeV band is high, and accurately modeling it is essential for most COSI analyses. For DC5, we provide smooth background models that can be used directly in fits to the data, together with recommendations for treating the background in different types of analyses. These are described in the [background-models](background-models/README.md) directory. Data-driven methods for estimating the background of transient, line, and continuum sources are also available, as demonstrated in the example notebooks above. 
 
-New for DC5, we provide background models that can be used directly in fits to the mock data, together with analysis prescriptions describing how the background should be treated for representative science cases. These are described in the [background-models](background-models/README.md) directory. The background models are built from the detailed simulations, but they do not contain the exact statistical realization of the background in the mock dataset, and so they mimic the situation we will face with real flight data. Data-driven background estimation methods for transient, line, and continuum sources are also available, as demonstrated in the example notebooks above. Handling the background remains one of the major challenges of DC5, particularly for continuum sources and for lines that coincide with instrumental background lines (e.g. the 511 keV line). Developing new and improved background modeling techniques, likely involving a combination of template fitting and data-driven estimation, is strongly encouraged.
+**Determining the best way to handle the background is one of the main challenges of DC5, and it is common to all science topics.** This is particularly true for continuum sources, for broad components with similar distributions in the Compton data space (e.g. the Galactic diffuse continuum, the extragalactic background, and albedo emission), and for lines that coincide with instrumental background lines (e.g. the 511 keV line). Analyses of the real flight data will likely combine physically motivated background templates with data-driven estimates, and we strongly encourage the development of new and improved approaches.
 
 **Data Challenges for the different science topics can be found below (click to expand):**
 
 <details>
-  <summary>GRBs</summary>
+  <summary>Positrons</summary>
+  
+## Positron Data Challenges
+COSI's first key science goal is to uncover the origin of Galactic positrons. The Key Objectives for the COSI positron science goal are:
+1. Identify potential individual positron sources in the Galaxy
+2. Determine the scale height of the Galactic disk
+3. Study the annihilation mechanism and the differences between the Galactic disk and the Galactic bulge
+4. Investigate the energy at which positrons are created
+
+### DC5 Goals:
+- Image the Galactic 511 keV emission, and characterize the morphology of the bulge and disk
+- Search for and characterize individual positron sources, both Galactic and extragalactic
+- Determine the scale height of the 511 keV disk, and compare the measured distribution with the <sup>26</sup>Al (1809 keV) emission to constrain positron propagation distances
+- Measure the line width and the positronium fraction in different regions of the Galaxy
+- Search for in-flight annihilation emission above 511 keV, and constrain the positron injection energy
+
+**The challenges will use the following detector response files:** 
+- Response511.o4.e509_513.s20881894470591.m2555.filtered.nonsparse.binnedimaging.imagingresponse.h5 <br />
+- ResponseContinuum.o3.e100_10000.b10log.s10396905069491.m2284.filtered.nonsparse.binnedimaging.imagingresponse.h5 <br />
+- extended_source_response_511_merged.h5.gz (precomputed 511 keV extended source response file)
+- extended_source_response_continuum_merged.h5.gz (precomputed continuum extended source response file)
+
+The line response is used to analyze the 511 keV line emission, and the continuum response is used to analyze the ortho-positronium continuum and the in-flight annihilation emission. Currently, these components cannot be analyzed simultaneously in binned analyses, as described in the [Known Caveats and Limitations](#known-caveats-and-limitations) section. The precomputed extended source responses should be used for imaging in Galactic coordinates and for the 511 keV spectral fit notebook when analyzing extended emission. Note that the instrumental background contains a bright 511 keV line, and so the background treatment requires particular care (see [background-models](background-models/README.md)).
+
+</details>
+
+<details>
+  <summary>Nucleosynthesis</summary>
+  
+## Nucleosynthesis Data Challenges
+COSI's second key science goal is to reveal Galactic element formation. The Key Objectives for the COSI nucleosynthesis science goal are:
+1. Reveal the history of core-collapse supernova activity in the Galaxy
+2. Determine the role of massive stars in creating the elements
+3. Detect nuclear line emission from young supernova remnants in the Galaxy
+4. Probe explosion physics in the core of supernovae
+
+### DC5 Goals:
+- Image the Galactic <sup>26</sup>Al and <sup>60</sup>Fe emission
+- Measure the <sup>26</sup>Al line profile, including the Doppler shift due to Galactic rotation
+- Estimate the total masses of <sup>26</sup>Al and <sup>60</sup>Fe in the Galaxy, and the Galactic <sup>60</sup>Fe/<sup>26</sup>Al ratio
+- Search for and characterize <sup>26</sup>Al and <sup>60</sup>Fe emission from individual massive-star regions
+- Survey the sky for <sup>44</sup>Ti emission from young supernova remnants
+- Measure the <sup>44</sup>Ti line profile (e.g. Doppler broadening) of any detected sources
+- _Stretch goal:_ Search for other nuclear line emission
+
+**The challenges will use the following detector response files:** 
+- Response26Al.o4.e1805_1812.s10036231691364.m1045.filtered.nonsparse.binnedimaging.imagingresponse.h5
+- extended_source_response_Al26_merged.h5.gz
+- Response60FeHigh.o4.e1329_1336.s10201526728102.m1287.filtered.nonsparse.binnedimaging.imagingresponse.h5
+- Response60FeLow.o4.e1170_1176.s9552269354945.m1188.filtered.nonsparse.binnedimaging.imagingresponse.h5
+- extended_source_response_Fe60_low_merged.h5.gz
+- extended_source_response_Fe60_high_merged.h5.gz
+- Response44Ti.o4.e1154_1160.s9607532021290.m1215.filtered.nonsparse.binnedimaging.imagingresponse.h5
+- extended_source_response_Ti44_merged.h5.gz 
+
+Each gamma-ray line has a different response, and the response files are labeled by isotope. Note that <sup>60</sup>Fe has two separate response files for the two decay lines at 1173 keV and 1332 keV. Currently, these two line components cannot be analyzed simultaneously using a binned analysis, as described in the [Known Caveats and Limitations](#known-caveats-and-limitations) section. However, an unbinned analysis might be suitable. The precomputed extended source responses should be used for imaging in Galactic coordinates and for spectral fits of extended emission.
+
+</details>
+
+<details>
+  <summary>GRBs and Magnetar Bursts</summary>
   
 ## GRB Data Challenges
 
@@ -136,14 +192,14 @@ GRBs are central to COSI's fourth key science goal: to probe the physics of mult
 2. Constrain geometries and emission processes with polarization
 
 ### DC5 Goals:
-- Detect, localize, and characterize the spectra of the GRBs in the mock dataset
-- Measure the polarization (fraction and angle) of GRBs, or place upper limits
-- Detect, localize, and characterize the magnetar bursts in the mock dataset
-- Search the data for other transients without provided trigger times, and characterize any detections
-- _Stretch goal:_ Develop techniques to classify transients (e.g. GRBs, magnetar flares, and other transient signals)
+- Localize the GRBs, and measure their spectra and light curves
+- Measure the polarization (fraction and angle) of the GRBs, or place upper limits
+- Localize the magnetar bursts, and measure their spectra
+- Search for other transient signals in the data
+- _Stretch goal:_ Develop techniques to classify transient events
 
 **Burst Times:** <br />
-Since the trigger times of bursts will generally be known from COSI's onboard trigger and from other observatories, we provide the start times (in seconds) of the GRBs and magnetar bursts in the mock dataset. 
+Since the trigger times of bursts will generally be known from COSI's onboard trigger and from other observatories, we provide the start times (in seconds) of the GRBs and magnetar bursts in the mock dataset. No other information about the bursts (e.g. positions, durations, spectra, or polarization) is provided.
 
 GRBs:
 - t = 1835759613.1 s
@@ -164,8 +220,6 @@ Magnetar bursts:
 - t = 1835533723.498 s
 - t = 1835640345.022513 s
 
-No other information about the bursts (e.g. positions, durations, spectra, or polarization) is provided.
-
 **The binned analysis will require the following detector response files:** 
 - ResponseContinuum.o3.e100_10000.b10log.s10396905069491.m2284.filtered.nonsparse.binnedimaging.imagingresponse.h5 <br />
 - ResponseContinuum.o3.pol.e200_10000.b4.p12.relx.s10396905069491.m420.filtered.binnedpolarization.11D.h5 <br />
@@ -175,81 +229,21 @@ Note: The second response file is used for polarization analysis and has fewer e
 </details>
 
 <details>
-  <summary>Positrons</summary>
-  
-## Positron Data Challenges
-COSI's first key science goal is to uncover the origin of Galactic positrons. The Key Objectives for the COSI positron science goal are:
-1. Identify potential individual positron sources in the Galaxy
-2. Determine the scale height of the Galactic disk
-3. Study the annihilation mechanism and the differences between the Galactic disk and the Galactic bulge
-4. Investigate the energy at which positrons are created
-
-### DC5 Goals:
-- Generate a full-sky image of the Galactic 511 keV emission
-- Search for and characterize individual positron sources, both Galactic and extragalactic
-- Determine the scale height of the 511 keV disk, and cross-correlate the measured distribution with the <sup>26</sup>Al (1809 keV) emission to constrain positron propagation distances
-- Determine the line width and the ortho-positronium fraction for different regions of the Galaxy (e.g. the bulge and the disk)
-- Search for in-flight annihilation emission above 511 keV, and constrain the positron injection energy
-
-**The challenges will use the following detector response files:** 
-- Response511.o4.e509_513.s20881894470591.m2555.filtered.nonsparse.binnedimaging.imagingresponse.h5 <br />
-- ResponseContinuum.o3.e100_10000.b10log.s10396905069491.m2284.filtered.nonsparse.binnedimaging.imagingresponse.h5 <br />
-- extended_source_response_511_merged.h5.gz (precomputed 511 keV extended source response file)
-- extended_source_response_continuum_merged.h5.gz (precomputed continuum extended source response file)
-
-The line response is for analyzing the 511 keV line emission, and the continuum response is for analyzing the ortho-positronium continuum and in-flight annihilation. Currently, these two components cannot be analyzed simultaneously in binned analyses, as described in the [Known Caveats and Limitations](#known-caveats-and-limitations) section. The precomputed extended source responses should be used for imaging in Galactic coordinates and for the 511 keV spectral fit notebook when analyzing extended emission. Note that the instrumental background contains a bright 511 keV line, so the background treatment requires special care (see [background-models](background-models/README.md)).
-
-</details>
-
-<details>
-  <summary>Nucleosynthesis</summary>
-  
-## Nucleosynthesis Data Challenges
-COSI's second key science goal is to reveal Galactic element formation. The Key Objectives for the COSI nucleosynthesis science goal are:
-1. Reveal the history of core-collapse supernova activity in the Galaxy
-2. Determine the role of massive stars in creating the elements
-3. Detect nuclear line emission from young supernova remnants in the Galaxy
-4. Probe explosion physics in the core of supernovae
-
-### DC5 Goals:
-- Image the Galactic <sup>26</sup>Al (1809 keV) and <sup>60</sup>Fe (1173 keV and 1332 keV) diffuse emission
-- Fit the spectral shape of the <sup>26</sup>Al line, and measure the Doppler shift of the line along the Galactic plane
-- Estimate the total masses of <sup>26</sup>Al and <sup>60</sup>Fe in the Galaxy, and the Galactic <sup>60</sup>Fe/<sup>26</sup>Al ratio
-- Search for and characterize <sup>26</sup>Al and <sup>60</sup>Fe emission from individual massive-star regions, and estimate the corresponding masses
-- Survey the sky for <sup>44</sup>Ti (1157 keV) emission from young supernova remnants
-- Perform spectral analysis of any detected <sup>44</sup>Ti sources, including the line shape and Doppler broadening
-- _Stretch goal:_ Search for other nuclear line emission
-
-**The challenges will use the following detector response files:** 
-- Response26Al.o4.e1805_1812.s10036231691364.m1045.filtered.nonsparse.binnedimaging.imagingresponse.h5
-- extended_source_response_Al26_merged.h5.gz
-- Response60FeHigh.o4.e1329_1336.s10201526728102.m1287.filtered.nonsparse.binnedimaging.imagingresponse.h5
-- Response60FeLow.o4.e1170_1176.s9552269354945.m1188.filtered.nonsparse.binnedimaging.imagingresponse.h5
-- extended_source_response_Fe60_low_merged.h5.gz
-- extended_source_response_Fe60_high_merged.h5.gz
-- Response44Ti.o4.e1154_1160.s9607532021290.m1215.filtered.nonsparse.binnedimaging.imagingresponse.h5
-- extended_source_response_Ti44_merged.h5.gz 
-
-Each gamma-ray line has a different response, and the response files are labeled with each isotope. Note that <sup>60</sup>Fe has two separate response files for the two decay lines at 1173 keV and 1332 keV. Currently, these two line components cannot be analyzed simultaneously using a binned analysis, as described in the [Known Caveats and Limitations](#known-caveats-and-limitations) section. However, an unbinned analysis might be suitable. The precomputed extended source responses should be used for imaging in Galactic coordinates and for the spectral fit notebook when analyzing extended emission.
-
-</details>
-
-<details>
   <summary>Galactic</summary>
   
 ## Galactic Data Challenges
-COSI's Galactic science program contributes to the mission's third key science goal: to gain insight into extreme environments through polarization. The Key Objective for Galactic science with COSI is:
+COSI's Galactic science program contributes to the mission's third key science goal: to gain insight into extreme environments through polarization. There is one Key Objective for Galactic science with COSI:
 1. Constrain geometries and emission processes in Galactic black holes <br />
 
-While many Galactic sources are not directly related to COSI's main science goals, COSI's unique energy range will undoubtedly bring compelling new observations. 
+While the main science goals for COSI are not directly related to many Galactic sources, there is no doubt that COSI's unique energy range will bring compelling new observations. 
 
 ### DC5 Goals:
-- Detect, localize, and characterize the Galactic point sources in the mock dataset
-- Constrain geometries and emission processes in Galactic black holes through polarization and spectral analyses
-- Measure the spectra and polarization of other Galactic sources (e.g. pulsars, pulsar wind nebulae, and magnetars)
+- Detect, localize, and characterize the Galactic sources in the data
+- Constrain the geometry and emission mechanisms of Galactic black hole systems through spectral and polarization analyses
+- Measure the spectra and polarization of other Galactic sources
 - Characterize variable and transient Galactic sources, including spectral changes and flare durations
-- Perform phase-resolved analysis of periodic sources
-- Measure the Galactic diffuse continuum emission
+- Perform phase-resolved analyses of periodic sources
+- Measure the spectrum and morphology of the Galactic diffuse continuum emission
 
 **The challenges will use the following detector response files:** <br />
 - ResponseContinuum.o3.e100_10000.b10log.s10396905069491.m2284.filtered.nonsparse.binnedimaging.imagingresponse.h5 <br />
@@ -264,17 +258,17 @@ Note: The second response file is used for polarization analysis, and the extend
   <summary>Extragalactic</summary>
   
 ## Extragalactic Data Challenges
-COSI's extragalactic science program also contributes to the mission's third key science goal: to gain insight into extreme environments through polarization. The Key Objective for extragalactic science with COSI is:
+COSI's extragalactic science program also contributes to the mission's third key science goal: to gain insight into extreme environments through polarization. There is one Key Objective for extragalactic science with COSI:
 1. Constrain geometries and emission processes in Active Galactic Nuclei (AGN) <br />
 
-While many extragalactic sources are not directly related to COSI's main science goals, COSI's unique energy range will undoubtedly bring compelling new observations. 
+While the main science goals for COSI are not directly related to many extragalactic sources, there is no doubt that COSI's unique energy range will bring compelling new observations. 
 
 ### DC5 Goals:
-- Detect, localize, and characterize the extragalactic sources in the mock dataset
-- Constrain geometries and emission processes in AGN through spectral and polarization analyses
-- Perform spectral analysis of radio-quiet AGN to constrain the properties of the corona (e.g. the coronal cutoff energy)
-- Perform spectral and time-resolved analysis of blazars, including the detection and characterization of flares
-- Detect and characterize the extragalactic MeV background
+- Detect, localize, and characterize the extragalactic sources in the data
+- Constrain the geometry and emission mechanisms of AGN through spectral and polarization analyses
+- Measure the coronal properties of radio-quiet AGN (e.g. the high-energy cutoff)
+- Perform spectral and time-resolved analyses of blazars, including the detection and characterization of flares
+- Detect and characterize the extragalactic gamma-ray background (EGB)
 
 **All challenges should use the same detector response files:** <br />
 - ResponseContinuum.o3.e100_10000.b10log.s10396905069491.m2284.filtered.nonsparse.binnedimaging.imagingresponse.h5 <br />
@@ -289,15 +283,15 @@ Note: The second response file is used for polarization analysis.
   
 ## Dark Matter Data Challenges
 
-While dark matter is not directly related to COSI's main science goals, COSI's unique energy range will undoubtedly bring compelling new observations.  
+While the main science goals for COSI are not directly related to dark matter (DM), there is no doubt that COSI's unique energy range will bring compelling new observations.
 
-For DC5, we provide two blind mock datasets: one with a dark matter signal and one without. The only difference between the two datasets is the dark matter signal. All other sources and backgrounds are identical. It is not disclosed which dataset contains the dark matter signal.
+For the Dark Matter challenge, two blind mock datasets are provided: one contains a DM signal, and the other does not. The DM signal is the only difference between the two datasets. Which dataset contains the signal is not disclosed.
 
 ### DC5 Goals:
-- Determine which of the two mock datasets contains a dark matter signal
-- Extract and characterize the dark matter signal (e.g. spatial distribution, spectrum, and the corresponding particle properties)
-- Set upper limits on dark matter signals in the dataset without a signal
-- Assess the impact of background modeling uncertainties on dark matter searches
+- Determine which of the two mock datasets contains a DM signal
+- Characterize the DM signal (e.g. its spatial distribution and spectrum), and constrain the corresponding DM properties
+- In the dataset without a signal, constrain DM properties, such as the annihilation cross section or decay rate
+- Assess the impact of background modeling uncertainties on DM searches
 
 **The challenges will use the following detector response files:** <br />
 - ResponseContinuum.o3.e100_10000.b10log.s10396905069491.m2284.filtered.nonsparse.binnedimaging.imagingresponse.h5 <br />
@@ -306,15 +300,17 @@ For DC5, we provide two blind mock datasets: one with a dark matter signal and o
 </details>
 
 ## Known Caveats and Limitations
-The items listed here are some of the current priorities for development. They can be considered as extra or advanced challenges, and anybody is welcome to work on them, with the ultimate goal of implementing the software solutions in cosipy. Also see the bottom of the [cosipy-intro](cosipy-intro/README.md) page for a related discussion on the next steps of development.
+The items listed here are some of the current priorities for development. They can be considered as extra or advanced challenges, and anybody is welcome to work on them, with the ultimate goal of implementing the software solutions in cosipy. Also see the bottom of the [cosipy-intro](cosipy-intro/README.md) page for a related discussion of the next steps of development.
  
-- **The spacecraft orientation file does not include the effects of Earth's rotation.** A bug in the orientation file used for DC3, DC4, and DC5 omitted the effects of Earth's rotation when converting the spacecraft pointing to celestial coordinates. Consequently, the SAA was effectively excluded at the same location relative to the simulated pointing pattern on each orbit, which reduces the exposure toward the Galactic center compared with that expected in flight. Although this issue does not prevent the DC5 dataset from supporting analysis development and validation, it limits the realism of the simulated exposure. This will be fixed for future simulations.
-- **It is not currently possible to simultaneously fit continuum and line components in binned analyses.** We have separate response files for different emission components (i.e. continuum, 511 keV, <sup>26</sup>Al, etc.), and with the current binned analysis setup in cosipy, the data binning needs to match the response binning, so only a single component can be analyzed at a time. Possible solutions include:
+- **The spacecraft orientation files do not include the effects of Earth's rotation.** When converting the spacecraft pointing to celestial coordinates, the effects of Earth's rotation were omitted. Consequently, the SAA cuts are effectively applied at the same location relative to the simulated pointing pattern on each orbit, which reduces the exposure toward the Galactic center compared with that expected in flight. Although this does not prevent the dataset from supporting analysis development and validation, it limits the realism of the simulated exposure.
+- **The energy binning of the response is coarse.** The response is calculated in a limited number of true-energy bins (e.g. ten bins between 0.1 and 10 MeV for continuum sources), and it is effectively averaged within each bin. When the source spectrum varies significantly within a bin, for example near a spectral cutoff, the predicted counts and the inferred flux can be biased. Finer energy binning, or an unbinned analysis, will mitigate this effect.
+- **It is not currently possible to simultaneously fit continuum and line components in binned analyses.** Separate response files are provided for different emission components (i.e. continuum, 511 keV, <sup>26</sup>Al, etc.), and with the current binned analysis setup in cosipy, the data binning needs to match the response binning, so only a single component can be analyzed at a time. Possible solutions include:
   - Creating a single response that combines multiple components
   - Creating a class that automatically matches an input model with the corresponding response
   - Reparameterizing the response in a way that prevents this issue 
-- **Methods need to be developed to determine the response for broadened and offset line emission in binned analyses.** These methods should use the baseline binned response files (e.g. 511 keV, <sup>26</sup>Al, <sup>60</sup>Fe, etc.) and allow for analyzing arbitrary line emission. Alternatively, the unbinned response approximation method introduced in DC4 can be used to produce binned responses. 
-- **The background models and background estimation tools need to be further tested and developed.** DC5 provides the first set of background models and analysis prescriptions, together with methods for estimating continuum, line, and transient backgrounds from the data. These need to be tested, stressed, and further developed. In particular, methods are needed to quantify the agreement between the background model and the data, and to account for background model uncertainties.
+- **Methods need to be developed to determine the response for broadened and offset line emission in binned analyses.** These methods should use the baseline binned response files (e.g. 511 keV, <sup>26</sup>Al, <sup>60</sup>Fe, etc.) and allow for the analysis of arbitrary line emission. Alternatively, the unbinned response approximation can be used to produce binned responses. 
+- **Background modeling remains a major challenge.** The background models and the background estimation tools need to be further tested and developed. In particular, methods are needed to quantify the agreement between the background model and the data, and to account for background model uncertainties. Broad components with similar distributions in the Compton data space (e.g. the Galactic diffuse continuum, the EGB, albedo emission, and in-flight annihilation) are strongly correlated in fits and are difficult to separate.
+- **Source confusion must be taken into account.** Because each Compton event constrains the photon direction only to an event circle, which can span a large region of the sky, the analysis of any individual source must account for the contributions from other sources. This motivates global fits based on a source catalog.
 - **The polarization degrees measured using the maximum likelihood method are underestimated due to the coarse response bins.** The ASAD and Stokes parameters methods are currently the most accurate and should be used to make science predictions. The maximum likelihood method is expected to be the most sensitive once an unbinned polarization response is available.
 - **The way in which parameters are configured needs to be refined, and more callable scripts need to be added.** By callable scripts we mean command-line tools that perform common tasks, such as producing light curves and spectra.  
 - **The tools still need to be further stressed to find limitations.** The COSI pipeline team has been rapidly developing the cosipy library in preparation for the mission. Our aim is to make this library robust, sustainable, and highly user-friendly. Through more user interaction and feedback, we can better learn where the code is working well and where it breaks down.
@@ -414,19 +410,14 @@ Previous, current, and planned releases are summarized below (click to expand):
   <summary>Data Challenge 5 (current release): January 2027</summary>
   
   - Final release before launch :rocket:!
-  - Main objective: move beyond pipeline validation toward a realistic end-to-end science exercise.
-  - Blind mock dataset (one hidden astrophysical universe) with 3 months of exposure:
-    - No information about the sources in the mock dataset is provided (only the burst times of the GRBs and magnetar bursts).
-    - A starting source catalog (astromodels yaml file) with our best initial guess of the astrophysical sky is provided.
-    - The true input models will be released after the challenge.
-    - Starts from the DC4 mock dataset, with sources modified, added, and removed.
-    - Two versions of the mock dataset are provided for the dark matter challenge: one with a dark matter signal and one without.
-  - Same observation setup, mass model, orientation files, response files, and background simulations as DC4.
-  - First time providing background models and analysis prescriptions for using the background models and data-driven background estimation techniques in different types of COSI analyses.
-  - First time distributing COSI data products through NASA HEASARC:
-    - All data products are provided in FITS format.
-    - Tests the infrastructure required to distribute COSI data products to the community.
-  - Develops the science team's workflow for constructing and maintaining a COSI source catalog.
+  - Designed as a realistic, end-to-end science exercise.
+  - Blind mock dataset with 3 months of exposure:
+    - No information about the simulated sources is provided, other than the trigger times of the bursts.
+    - A starting source catalog (astromodels YAML file) provides an initial estimate of the astrophysical sky.
+    - Two versions of the mock dataset are provided for the Dark Matter challenge, one with a DM signal and one without.
+  - First release of background models, together with recommendations for treating the background in different types of analyses.
+  - First distribution of COSI data products through NASA HEASARC.
+  - Opportunity to develop the procedures for constructing and maintaining a COSI source catalog.
 
 </details>
 

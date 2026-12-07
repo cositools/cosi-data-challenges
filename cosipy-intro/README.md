@@ -184,7 +184,7 @@ In Data Challenge 2, we assumed that the shape of the background distribution wa
 
 In DC3, we introduced methods to estimate the background directly from the data, but these resulted in large uncertainties.
 
-In DC4, background estimation techniques improved relative to DC3, and they were tested on a realistic mock dataset for the first time. For DC5, we provide background models and analysis prescriptions for the first time (see [background-models](../background-models/README.md)). We expect these methods will need to be further refined, and will likely require a combination of simulated and data-driven background templates, as well as dedicated strategies tailored to specific analyses. This is one of the main *challenges* of DC5.
+In DC4, background estimation techniques improved relative to DC3, and they were tested on a realistic mock dataset for the first time. For DC5, we provide background models and analysis recommendations for the first time (see [background-models](../background-models/README.md)). We expect these methods will need to be further refined, and will likely require a combination of simulated and data-driven background templates, as well as dedicated strategies tailored to specific analyses. This is one of the main *challenges* of DC5.
 
 ### Improve performance and reduce compute costs
 
