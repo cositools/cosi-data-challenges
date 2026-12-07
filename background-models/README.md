@@ -19,6 +19,8 @@ The BG models are provided as a total BG model plus four individual components:
 | Cosmic | The extragalactic gamma-ray background (EGB) | Include in the astrophysical model |
 | Galactic diffuse (galdiff) | The Galactic diffuse continuum emission | Include in the astrophysical model |
 
+The other astrophysical sources can be modeled using the starting source catalog provided with DC5 (see [data-products](../data-products/README.md)), which should be refined based on the data.
+
 We refer to all of these components as "backgrounds" because they constitute BG emission for many astrophysical analyses, although each component is scientifically interesting in its own right. There is an important distinction between the instrumental and albedo components, which are fixed (or approximately fixed) in the spacecraft frame, and the cosmic and Galactic diffuse components, which are fixed in the sky. In general, the cosmic and Galactic diffuse components should be included as part of the astrophysical model (i.e. convolved with the instrument response) rather than treated as nuisance BG templates, although templates based on best-fit models from the data can also be constructed. Since the instrumental and albedo BGs are defined in the spacecraft frame, this information can be exploited in the analysis, which is generally easier in unbinned analyses than in binned analyses.
 
 ## Background Models

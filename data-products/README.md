@@ -62,7 +62,9 @@ For DC5 we have produced a single blind mock dataset (one hidden astrophysical u
 
 For the Dark Matter challenge, a second version of the mock dataset is provided. One of the two datasets contains a dark matter signal and the other does not. Otherwise, the two datasets are identical. See the Dark Matter tab in the [Data Challenges](../README.md#data-challenges) section for details.
 
-> **Placeholder:** The file names and organization of the mock datasets on HEASARC will be added here.
+We also provide a starting source catalog (an astromodels yaml file) containing our best initial guess of the astrophysical sources. It is not in perfect agreement with the mock dataset, which mimics the analysis of real flight data (see the [Data Challenges](../README.md#data-challenges) section).
+
+> **Placeholder:** The file names and organization of the mock datasets and the starting source catalog on HEASARC will be added here.
 
 The data analysis also requires spacecraft orientation files and response files. Information for these files is provided in the tabs below. For reference, the individual background simulation files that make up the background in the mock dataset are also available, as specified in the *Background Files* tab. The background models are described in the [background-models](../background-models/README.md) directory.
 
