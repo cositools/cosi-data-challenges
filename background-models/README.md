@@ -5,54 +5,44 @@ The MeV band is characterized by a high instrumental background (BG), which aris
 
 For DC5, we provide smooth BG models that can be used directly in fits to the mock data, together with recommendations for treating the BG in different types of analyses. The BG models are constructed from the detailed BG simulations, which are described in the [background-simulations](../background-simulations/README.md) directory. **Determining the best way to handle the BG is one of the main challenges of DC5**, and we strongly encourage the development of new and improved approaches.
 
-## Analysis Framework
-The standard analysis in cosipy uses a forward-folding maximum likelihood approach. In a binned analysis, the data are binned in measured energy and in the Compton data space (CDS), and, when needed, in time. The expected counts in each bin $i$ are modeled as the sum of the source and BG contributions:
-
-$$\lambda_i = \sum_s \sum_j R_{ij} F_{s,j}(\theta_s) + \sum_b \beta_b B_{b,i},$$
-
-where $F_{s,j}$ is the flux of source $s$ in bin $j$ of true energy and sky direction (with model parameters $\theta_s$), $R_{ij}$ is the instrument response, $B_{b,i}$ is the template of BG component $b$, and $\beta_b$ is its normalization. The model is compared to the observed counts $d_i$ through the Poisson likelihood:
-
-$$\ln L = \sum_i \left( d_i \ln \lambda_i - \lambda_i - \ln d_i! \right).$$
-
-Intuitively, the fit works by matching the shapes of the different components in the CDS. Each BG template has a fixed shape, and the fit adjusts its normalization. Components with distinct shapes (e.g. a point source and an isotropic BG) are easily separated, whereas components with similar shapes are degenerate, which shows up as strong correlations between their fitted normalizations. cosipy also supports an unbinned analysis, which uses the information of each event individually. The two approaches are equivalent in the limit of infinitesimally small bins.
-
 ## Background Components
 The BG models are provided separately for each of the following components:
 
-| Component | File label | Description |
-| --- | --- | --- |
-| Extragalactic gamma-ray background (EGB) | `CosmicPhotons` | Diffuse cosmic gamma-ray emission |
-| Galactic diffuse continuum emission | `Galdiff` | Diffuse emission from cosmic-ray interactions in the Galaxy |
-| Albedo photons | `AlbedoPhotons` | Gamma-ray emission from cosmic-ray interactions in the Earth's atmosphere |
-| Albedo cosmic rays | `Albedo` | Instrumental BG induced by secondary (albedo) particles from the atmosphere |
-| Primary positrons | `Positrons` | Instrumental BG induced by primary cosmic-ray positrons |
-| Other instrumental components | `CosmicRays` | All other instrumental BG induced by primary cosmic rays |
-| SAA protons | `SAAprotons` | Delayed instrumental BG from activation by trapped protons during passages through the South Atlantic Anomaly (SAA) |
+| Component | Description |
+| --- | --- |
+| Extragalactic gamma-ray background (EGB) | Diffuse cosmic gamma-ray emission |
+| Galactic diffuse continuum emission | Diffuse emission from cosmic-ray interactions in the Galaxy |
+| Albedo photons | Gamma-ray emission from cosmic-ray interactions in the Earth's atmosphere |
+| Albedo cosmic rays | Instrumental BG induced by secondary (albedo) particles from the atmosphere |
+| Primary positrons | Instrumental BG induced by primary cosmic-ray positrons |
+| Other instrumental components | All other instrumental BG induced by primary cosmic rays |
+| SAA protons | Delayed instrumental BG from activation by trapped protons during passages through the South Atlantic Anomaly (SAA) |
 
-The EGB and the Galactic diffuse continuum emission are astrophysical in origin. We refer to them as BG components because they constitute BG emission for many analyses, although they are scientifically interesting in their own right (see the Galactic and Extragalactic Data Challenges). In general, these two components can either be fit as BG templates or be included as part of the astrophysical model. Note also that the instrumental and albedo components are approximately fixed in the spacecraft frame, whereas the EGB and the Galactic diffuse emission are fixed on the sky. This information can be exploited in the analysis, which is generally easier in unbinned analyses than in binned analyses.
+The EGB and the Galactic diffuse continuum emission are astrophysical in origin. We refer to them as BG components because they constitute BG emission for many analyses, although they are scientifically interesting in their own right (see the Galactic and Extragalactic Data Challenges).
 
 ## Background Models
-Two versions of the BG models are planned:
+Two versions of the BG models are provided:
 
 1. **Gaussian smoothing:** The simulated BG distribution of each component is smoothed over the scattering direction ($\psi\chi$) using a Gaussian kernel with a full width at half maximum (FWHM) of 10 degrees, independently within each bin of measured energy and Compton scattering angle ($\phi$). This suppresses the statistical fluctuations in the simulated BG, while potentially introducing systematic differences between the smoothed template and the underlying BG distribution.
 2. **Normalizing flows (coming soon):** A more sophisticated smoothing approach, based on the normalizing-flow model that is used for the unbinned response. These models will be added once available.
 
 Note that the BG models are derived from the same simulations that were used to construct the mock dataset. No additional systematic differences have been introduced, other than those that result from the smoothing procedure. In contrast, the BG in the real flight data will differ from the simulated predictions, and so the BG models will need to be refined with in-flight measurements.
 
-**Files:** The BG models are provided in HDF5 format and are distributed through HEASARC, together with the other DC5 data products (see [data-products](../data-products/README.md)). The models are binned in Galactic coordinates and are organized by analysis energy range, corresponding to the respective response files:
+In general, we recommend including each BG component in the fit as a template with a free normalization. Recommendations for specific types of analyses are given [below](#analysis-recommendations).
 
-| Directory | Energy range | Corresponding science case |
-| --- | --- | --- |
-| `BG_Continuum` | Continuum | Continuum sources |
-| `BG_511keV` (coming soon) | 511 keV line | Positron annihilation |
-| `BG_1157keV` | 1157 keV line | <sup>44</sup>Ti |
-| `BG_1173keV` | 1173 keV line | <sup>60</sup>Fe (low-energy line) |
-| `BG_1333keV` | 1333 keV line | <sup>60</sup>Fe (high-energy line) |
-| `BG_1809keV` | 1809 keV line | <sup>26</sup>Al |
+**Files:** The BG models are distributed through HEASARC, together with the other DC5 data products (see [data-products](../data-products/README.md)). The models are binned in Galactic coordinates and are organized by analysis energy range, matching the respective response files:
 
-Each directory contains one file per BG component, following the naming convention: <br />
-`<energy range>_DC5_galactic_<component>_smoothed_fwhm_10.0deg.hdf5` <br />
-For example: `1809keV_DC5_galactic_AlbedoPhotons_smoothed_fwhm_10.0deg.hdf5`.
+| Energy range | Corresponding science case |
+| --- | --- |
+| Continuum | Continuum sources |
+| 511 keV line (coming soon) | Positron annihilation |
+| 1157 keV line | <sup>44</sup>Ti |
+| 1173 keV line | <sup>60</sup>Fe (low-energy line) |
+| 1333 keV line | <sup>60</sup>Fe (high-energy line) |
+| 1809 keV line | <sup>26</sup>Al |
+
+For each energy range, one model is provided per BG component.
+
 
 ## Data-Driven Background Estimation
 Whenever possible, the BG can also be estimated directly from the data. The appropriate method depends on the source class and the analysis objective. cosipy includes methods for estimating the BG for transient, line, and continuum analyses, as demonstrated in the following example notebooks:
@@ -88,7 +78,7 @@ The recommended BG treatment depends on the source class and the analysis object
 
 - The standard data-driven line BG estimation cannot be applied, since the instrumental BG contains emission at (or near) the same energy as the astrophysical signal.
 - BG templates should be used, with the normalizations of the BG components left free in the fit.
-- The BG may need to be further constrained through a combination of template fitting and data-driven techniques, e.g. by exploiting the distribution of the BG in the CDS and in the spacecraft frame, as well as its time variability.
+- The BG may need to be further constrained through a combination of template fitting and data-driven techniques, e.g. by exploiting the distribution of the BG in the Compton data space (CDS) and in the spacecraft frame, as well as its time variability.
 - The impact of BG model uncertainties on the results should be assessed.
 
 </details>

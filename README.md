@@ -32,19 +32,18 @@ Welcome to the fifth COSI Data Challenge (DC5)! The COSI Data Challenges are rel
    - Excellent training for the science team in preparation for the first analyses after launch
    - Public releases help with community building before COSI data are released
 
-DC5 is the final Data Challenge before launch, and it is designed as a realistic, end-to-end science exercise. As with the real flight data, the astrophysical content of the DC5 dataset is not known in advance. Participants must determine which sources are present and characterize them, using the instrument response, the spacecraft orientation, background models, and a starting source catalog based on prior knowledge of the MeV sky. The main features of DC5 are:
+DC5 is the final Data Challenge before launch, and it is designed as a realistic, end-to-end science exercise. As with the real flight data, the astrophysical content of the DC5 dataset is not known in advance. Participants must determine which sources are present and characterize them, using the instrument response, the spacecraft orientation, background models, and a starting source catalog. The main features of DC5 are:
 
 - **A blind mock dataset:** The DC5 mock dataset contains a hidden realization of the MeV sky. No information about the simulated sources is provided, other than the trigger times of the bursts.
 - **Background models and analysis recommendations:** For the first time, background models are provided that can be used directly in fits to the data, together with recommended procedures for treating the background in different types of analyses (see [background-models](background-models/README.md)).
 - **Distribution through NASA HEASARC:** The DC5 data products are distributed through the NASA High Energy Astrophysics Science Archive Research Center ([HEASARC](https://heasarc.gsfc.nasa.gov/)), as the COSI flight data will be after launch.
-- **Building a source catalog:** DC5 provides an opportunity to develop the procedures for constructing, validating, and maintaining a COSI source catalog.
 
 ## Getting Started 
 The only software requirement for DC5 is [cosipy](https://github.com/cositools/cosipy/tree/main). A general introduction to cosipy, including installation instructions, can be found in the [cosipy-intro](cosipy-intro/README.md) directory. For a general introduction to analyzing data from Compton telescopes, see [Compton-telescope-data-analysis-intro](Compton-telescope-data-analysis-intro/README.md). Note that cosipy is part of the larger COSITools, which is a broad collection of COSI data analysis tools, documentation, and verification datasets. COSITools can be installed by following the installation instructions [here](https://github.com/cositools/cosi-setup). This also includes MEGAlib, which is the main software program used for running simulations. However, unless you need MEGAlib and/or COSITools for other reasons, we highly recommend installing only cosipy.    
 
 DC5 is based on a mock dataset intended to mimic the real flight data. The mock dataset is simulated using 3 months of exposure time, for an equatorial orbit at an altitude of 530 km, with a pointing that rocks between $\pm 22^\circ$ from the Earth zenith. It includes the emission from all simulated astrophysical sources together with the full background. Details of the simulations and the data products are provided in the [data-products](data-products/README.md) directory.
 
-The DC5 data products are distributed through HEASARC. They include the mock dataset, the spacecraft orientation files, the instrument response files, the background models, and a starting source catalog. Most data products are provided in FITS format, while a few use other standard formats (e.g. HDF5 for the background models and YAML for the source catalog). Instructions for accessing the data are given in the [data-products](data-products/README.md) directory. 
+The DC5 data products are distributed through HEASARC. They include the mock dataset, the spacecraft orientation files, the instrument response files, the background models, and a starting source catalog. The data products are provided primarily in FITS format, with the exception of the starting source catalog, which is provided as an astromodels YAML file together with its associated input files. Instructions for accessing the data are given in the [data-products](data-products/README.md) directory. 
 
 The challenges are organized by science topic: Positrons, Nucleosynthesis, GRBs, Galactic, Extragalactic, and Dark Matter. The goals for each topic were defined by the corresponding COSI science groups, and they are described in the [Data Challenges](#data-challenges) section below.  
 
@@ -73,13 +72,15 @@ If you have issues with the code, please submit a new issue in the [cosipy](http
 - **[Introduction to image deconvolution](image_deconvolution/README.md)** 
 
 ## Data Challenges
-DC5 is a blind challenge. The mock dataset contains a hidden realization of the MeV sky, and the number, positions, spectra, variability, and polarization of the simulated sources are not disclosed. Determining what the data contain is therefore a central part of the challenge, as it will be for the real flight data: which sources are detected, what their positions and morphologies are, how significant they are, and how well they are described by existing models. For the Dark Matter challenge, a second version of the mock dataset is provided, as described in the Dark Matter tab below.
+DC5 is a blind challenge. The mock dataset contains a hidden realization of the MeV sky, and the number, positions, spectra, variability, and polarization of the simulated sources are not disclosed. Determining what the data contain is therefore a central part of the challenge, as it will be for the real flight data: which sources are detected, what their positions and morphologies are, how significant they are, and how well they are described by existing models.
 
-**Starting source catalog:** As a starting point, we provide a source catalog (in the form of an [astromodels](https://astromodels.readthedocs.io/en/latest/) YAML file) that contains our best initial estimate of the astrophysical sources in the COSI sky, based on prior knowledge from other instruments. The catalog is intentionally not a perfect description of the mock dataset. For example, some spectral models may be inaccurate, some cataloged sources may not be present in the data, and some sources in the data may be missing from the catalog. This mimics the situation expected after launch, where analyses will begin from existing knowledge of the MeV sky, but the COSI data themselves must establish what is actually present.
+Note that the simulated sky is not intended to be complete. While the mock dataset is designed to be broadly representative of the MeV sky, we did not attempt to include every source expected to be detected by COSI, nor to reproduce the expected source population as realistically as possible. Results from DC5 should therefore not be interpreted as predictions of the COSI source catalog.
 
-**Building a source catalog:** Because each Compton event constrains the photon direction only to an event circle on the sky, the analysis of any individual source must account for the contributions from other sources. Results from different analyses therefore need to be combined into a common, consistent sky model. DC5 is an opportunity to develop the procedures needed to construct and maintain a COSI source catalog, including validating new detections, updating source parameters, and sharing updated models with other analysts.
+**Starting source catalog:** As a starting point, we provide a source catalog (in the form of an [astromodels](https://astromodels.readthedocs.io/en/latest/) YAML file) that is intended to mimic an initial model of the COSI sky based on prior knowledge from other instruments. By design, the catalog is incomplete and imperfect with respect to the contents of the mock dataset. For example, some spectral models may be inaccurate, some cataloged sources may not be present in the data, and some sources in the data may be missing from the catalog. This mimics the situation expected after launch, where analyses will begin from existing knowledge of the MeV sky, but the COSI data themselves must establish what is actually present. As analyses progress, participants can refine the catalog, which also provides an opportunity to develop the procedures for maintaining a COSI source catalog.
 
-**Unblinding:** The true input models of the mock dataset will be made publicly available at the end of the challenge. In the meantime, participants who would like to compare their results with the true input models may contact the Data Challenges team.
+**Unblinding:** The true input models of the mock dataset will be made publicly available six months after the release of DC5. In the meantime, participants who would like to compare their results with the true input models may request them from the Data Challenges team lead (see [Getting Help](#getting-help)).
+
+**Response file names:** The response file names listed in the tabs below will be updated to match the corresponding file names in HEASARC.
 
 **Example notebooks:** We have created example Jupyter notebooks demonstrating some of the basic tools needed to complete the Data Challenges. They are available as part of the cosipy release and are listed below. If you haven't worked with Jupyter before, you can find some help [here](cosipy-intro/notebook_help.md). <br /> 
 
@@ -285,12 +286,12 @@ Note: The second response file is used for polarization analysis.
 
 While the main science goals for COSI are not directly related to dark matter (DM), there is no doubt that COSI's unique energy range will bring compelling new observations.
 
-For the Dark Matter challenge, two blind mock datasets are provided: one contains a DM signal, and the other does not. The DM signal is the only difference between the two datasets. Which dataset contains the signal is not disclosed.
+The DC5 mock dataset may or may not contain a DM signal. Whether a DM signal is present is not disclosed.
 
 ### DC5 Goals:
-- Determine which of the two mock datasets contains a DM signal
-- Characterize the DM signal (e.g. its spatial distribution and spectrum), and constrain the corresponding DM properties
-- In the dataset without a signal, constrain DM properties, such as the annihilation cross section or decay rate
+- Determine whether the mock dataset contains a DM signal
+- If a signal is found, characterize it (e.g. its spatial distribution and spectrum), and constrain the corresponding DM properties
+- If no signal is found, constrain DM properties, such as the annihilation cross section or decay rate
 - Assess the impact of background modeling uncertainties on DM searches
 
 **The challenges will use the following detector response files:** <br />
@@ -413,13 +414,14 @@ Previous, current, and planned releases are summarized below (click to expand):
   - Designed as a realistic, end-to-end science exercise.
   - Blind mock dataset with 3 months of exposure:
     - No information about the simulated sources is provided, other than the trigger times of the bursts.
-    - A starting source catalog (astromodels YAML file) provides an initial estimate of the astrophysical sky.
-    - Two versions of the mock dataset are provided for the Dark Matter challenge, one with a DM signal and one without.
+    - A starting source catalog (astromodels YAML file) mimics an initial model of the astrophysical sky.
   - First release of background models, together with recommendations for treating the background in different types of analyses.
   - First distribution of COSI data products through NASA HEASARC.
-  - Opportunity to develop the procedures for constructing and maintaining a COSI source catalog.
 
 </details>
 
 ## Citing 
-If you make use of any of the data products from the COSI Data Challenges in a publication, please provide a link to this page and cite [Martinez-Castellanos+23](https://pos.sissa.it/444/858) and the Zenodo release: https://doi.org/10.5281/zenodo.20602657. 
+If you make use of any of the data products from the COSI Data Challenges in a publication, please provide a link to this page and cite the following:
+1. The COSI Data Challenges paper: Karwin et al. 2026 (arXiv link to be added)
+2. The Zenodo release: https://doi.org/10.5281/zenodo.20602657
+3. [Martinez-Castellanos+23](https://pos.sissa.it/444/858) 

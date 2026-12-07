@@ -33,7 +33,7 @@ The event data are provided in FITS file format, which contains all of the photo
 
 ### Accessing the Data
 
-The DC5 data products are distributed through the NASA High Energy Astrophysics Science Archive Research Center ([HEASARC](https://heasarc.gsfc.nasa.gov/)). They include the mock dataset, the spacecraft orientation files, the instrument response files, the background models, and the starting source catalog. Most data products are provided in FITS format, while a few use other standard formats (e.g. HDF5 for the background models and YAML for the source catalog).
+The DC5 data products are distributed through the NASA High Energy Astrophysics Science Archive Research Center ([HEASARC](https://heasarc.gsfc.nasa.gov/)). They include the mock dataset, the spacecraft orientation files, the instrument response files, the background models, and the starting source catalog. The data products are provided primarily in FITS format, with the exception of the starting source catalog, which is provided as an astromodels YAML file together with its associated input files.
 
 > **Placeholder:** Detailed instructions for accessing the DC5 data products through HEASARC will be added here.
 
@@ -58,13 +58,13 @@ Note that an error will be raised if the file already exists. To overwrite the e
 
 ### Mock Dataset
 
-The DC5 mock dataset is intended to mimic the real flight data for 3 months of observations. It includes the emission from all simulated astrophysical sources together with the full background. **DC5 is a blind challenge, and so no information about the simulated sources is provided** (other than the trigger times of the bursts, which are given in the GRB tab of the [Data Challenges](../README.md#data-challenges) section). For the Dark Matter challenge, a second version of the mock dataset is provided. One of the two datasets contains a dark matter signal and the other does not; otherwise, they are identical.
+The DC5 mock dataset is intended to mimic the real flight data for 3 months of observations. It includes the emission from all simulated astrophysical sources together with the full background. **DC5 is a blind challenge, and so no information about the simulated sources is provided** (other than the trigger times of the bursts, which are given in the GRB tab of the [Data Challenges](../README.md#data-challenges) section). Note that the simulated sky is not intended to be complete, i.e. we did not attempt to include every source expected to be detected by COSI.
 
-> **Placeholder:** The file names and organization of the mock datasets on HEASARC will be added here.
+> **Placeholder:** The file names and organization of the mock dataset on HEASARC will be added here.
 
 ### Starting Source Catalog
 
-As a starting point for the analysis, we provide a source catalog in the form of an [astromodels](https://astromodels.readthedocs.io/en/latest/) YAML file. It contains our best initial estimate of the astrophysical sources in the COSI sky, based on prior knowledge from other instruments. The catalog is intentionally not a perfect description of the mock dataset, which mimics the analysis of the real flight data (see the [Data Challenges](../README.md#data-challenges) section).
+As a starting point for the analysis, we provide a source catalog in the form of an [astromodels](https://astromodels.readthedocs.io/en/latest/) YAML file. It is intended to mimic an initial model of the COSI sky based on prior knowledge from other instruments. By design, the catalog is incomplete and imperfect with respect to the contents of the mock dataset, which mimics the analysis of the real flight data (see the [Data Challenges](../README.md#data-challenges) section).
 
 ### Additional Files
 
@@ -97,11 +97,14 @@ extended_source_response_Al26_merged.h5.gz <br />
 extended_source_response_Ti44_merged.h5.gz <br />
 extended_source_response_Fe60_low_merged.h5.gz <br />
 extended_source_response_Fe60_high_merged.h5.gz <br />
+
+Note: These file names will be updated to match the corresponding file names in HEASARC.
 </details>
 
 <details>
   <summary>Background Models</summary>
   
-The background models are described in detail in the [background-models](../background-models/README.md) directory. They are provided in HDF5 format, organized by analysis energy range (continuum, 1157 keV, 1173 keV, 1333 keV, and 1809 keV, with 511 keV coming soon), with one file per background component (EGB, Galactic diffuse emission, albedo photons, albedo cosmic rays, primary positrons, other instrumental components, and SAA protons). For example: <br />
-BG_1809keV/1809keV_DC5_galactic_AlbedoPhotons_smoothed_fwhm_10.0deg.hdf5 <br />
+The background models are described in detail in the [background-models](../background-models/README.md) directory. They are organized by analysis energy range (continuum, 1157 keV, 1173 keV, 1333 keV, and 1809 keV, with 511 keV coming soon), with one file per background component (EGB, Galactic diffuse emission, albedo photons, albedo cosmic rays, primary positrons, other instrumental components, and SAA protons). 
+
+> **Placeholder:** The background model file names on HEASARC will be added here.
 </details>
