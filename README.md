@@ -37,6 +37,7 @@ DC5 is the final Data Challenge before launch, and it is designed as a realistic
 - **A blind mock dataset:** The DC5 mock dataset contains a hidden realization of the MeV sky. No information about the simulated sources is provided, other than the trigger times of the bursts.
 - **Background models and analysis recommendations:** For the first time, background models are provided that can be used directly in fits to the data, together with recommended procedures for treating the background in different types of analyses (see [background-models](background-models/README.md)).
 - **Distribution through NASA HEASARC:** The DC5 data products are distributed through the NASA High Energy Astrophysics Science Archive Research Center ([HEASARC](https://heasarc.gsfc.nasa.gov/)), as the COSI flight data will be after launch.
+- **Developing the source catalog workflow:** Starting from the provided starting source catalog, participants will build an updated source catalog based on the data. DC5 is an opportunity to develop the workflow that the science team will use to construct and maintain a COSI source catalog after launch, including validating new source detections, updating source parameters, sharing catalog updates with the collaboration, and determining when an updated catalog becomes the recommended team-wide model.
 
 ## Getting Started 
 The only software requirement for DC5 is [cosipy](https://github.com/cositools/cosipy/tree/main). A general introduction to cosipy, including installation instructions, can be found in the [cosipy-intro](cosipy-intro/README.md) directory. For a general introduction to analyzing data from Compton telescopes, see [Compton-telescope-data-analysis-intro](Compton-telescope-data-analysis-intro/README.md). Note that cosipy is part of the larger COSITools, which is a broad collection of COSI data analysis tools, documentation, and verification datasets. COSITools can be installed by following the installation instructions [here](https://github.com/cositools/cosi-setup). This also includes MEGAlib, which is the main software program used for running simulations. However, unless you need MEGAlib and/or COSITools for other reasons, we highly recommend installing only cosipy.    
@@ -78,7 +79,7 @@ Note that the simulated sky is not intended to be complete. While the mock datas
 
 **Starting source catalog:** As a starting point, we provide a source catalog (in the form of an [astromodels](https://astromodels.readthedocs.io/en/latest/) YAML file) that is intended to mimic an initial model of the COSI sky based on prior knowledge from other instruments. By design, the catalog is incomplete and imperfect with respect to the contents of the mock dataset. For example, some spectral models may be inaccurate, some cataloged sources may not be present in the data, and some sources in the data may be missing from the catalog. This mimics the situation expected after launch, where analyses will begin from existing knowledge of the MeV sky, but the COSI data themselves must establish what is actually present. As analyses progress, participants can refine the catalog, which also provides an opportunity to develop the procedures for maintaining a COSI source catalog.
 
-**Unblinding:** The true input models of the mock dataset will be made publicly available six months after the release of DC5. In the meantime, participants who would like to compare their results with the true input models may request them from the Data Challenges team lead (see [Getting Help](#getting-help)).
+**Unblinding:** The true input models of the mock dataset will be made publicly available six months after the release of DC5, and they will not be provided before then. Participants who would like to validate their analyses against known inputs can use the DC4 simulations, which are available from the [DC4 release](https://github.com/cositools/cosi-data-challenges/tree/data_challenge_4.2).
 
 **Example notebooks:** We have created example Jupyter notebooks demonstrating some of the basic tools needed to complete the Data Challenges. They are available as part of the cosipy release and are listed below. If you haven't worked with Jupyter before, you can find some help [here](cosipy-intro/notebook_help.md). <br /> 
 
@@ -414,6 +415,7 @@ Previous, current, and planned releases are summarized below (click to expand):
   - Blind mock dataset with 3 months of exposure:
     - No information about the simulated sources is provided, other than the trigger times of the bursts.
     - A starting source catalog (astromodels YAML file) mimics an initial model of the astrophysical sky.
+  - Opportunity to develop the science team's workflow for constructing and maintaining a COSI source catalog.
   - First release of background models, together with recommendations for treating the background in different types of analyses.
   - First distribution of COSI data products through NASA HEASARC.
 
