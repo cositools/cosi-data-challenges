@@ -85,7 +85,7 @@ The recommended BG treatment depends on the source class and the analysis object
   <summary>Line emission without a corresponding instrumental line</summary>
 
 - The BG can be estimated directly from the data, using energy intervals adjacent to the line of interest (see the line background estimation notebook).
-- Alternatively, the BG models can be used, with the normalization of each component left free in the fit.
+- Alternatively, the BG models can be used, with each component included as a separate template (see [Background Models](#background-models)).
 
 </details>
 
@@ -93,7 +93,7 @@ The recommended BG treatment depends on the source class and the analysis object
   <summary>Line emission with a corresponding instrumental line (e.g. 511 keV)</summary>
 
 - The standard data-driven line BG estimation cannot be applied, since the instrumental BG contains a line at the same energy as the astrophysical signal.
-- The BG models should be used, with the normalization of each component left free in the fit.
+- The BG models should be used, with each component included as a separate template (see [Background Models](#background-models)).
 - A combination of template fitting and data-driven BG estimation techniques will likely be needed.
 - The impact of BG model uncertainties on the results should be assessed.
 
@@ -113,7 +113,7 @@ The recommended BG treatment depends on the source class and the analysis object
   <summary>Diffuse continuum emission</summary>
 
 - This is the most challenging case, since the signal is spread over a large fraction of the sky and cannot easily be separated from the BG using data-driven methods.
-- The BG models should be used, with the normalization of each component left free in the fit. Broad components such as the Galactic diffuse continuum emission, the EGB, and albedo photons have similar distributions in the CDS, and so their normalizations are strongly correlated in the fit.
+- The BG models should be used, with each component included as a separate template (see [Background Models](#background-models)). Broad components such as the Galactic diffuse continuum emission, the EGB, and albedo photons have similar distributions in the CDS, and so their normalizations are strongly correlated in the fit.
 - The impact of BG model uncertainties on the results should be assessed.
 
 </details>
