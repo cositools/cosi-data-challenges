@@ -39,7 +39,7 @@ The DC5 data products are distributed through the NASA High Energy Astrophysics 
 
 ### Mock Dataset
 
-The DC5 mock dataset is intended to mimic the real flight data for 3 months of observations. It includes the emission from all simulated astrophysical sources together with the full background. **DC5 is a blind challenge, and so no information about the simulated sources is provided** (other than the trigger times of the bursts, which are given in the GRB tab of the [Data Challenges](../README.md#data-challenges) section). Note that the simulated sky is not intended to be complete, i.e. we did not attempt to include every source expected to be detected by COSI.
+The DC5 mock dataset is intended to mimic the real flight data for 3 months of observations. It includes the emission from all simulated astrophysical sources together with the full background. **DC5 is a blind challenge, and so no information about the simulated sources is provided** (other than the start times of the bursts, solar flares, and local particle events, which are given in the GRB and solar flare tabs of the [Data Challenges](../README.md#data-challenges) section). Note that the simulated sky is not intended to be complete, i.e. we did not attempt to include every source expected to be detected by COSI.
 
 > **Placeholder:** The file names and organization of the mock dataset on HEASARC will be added here.
 
