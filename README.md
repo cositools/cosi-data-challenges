@@ -34,7 +34,7 @@ Welcome to the fifth COSI Data Challenge (DC5)! The COSI Data Challenges are rel
 
 DC5 is the final Data Challenge before launch, and it is designed as a realistic, end-to-end science exercise. As with the real flight data, the astrophysical content of the DC5 dataset is not known in advance. Participants must determine which sources are present and characterize them, using the instrument response, the spacecraft orientation, background models, and a starting source catalog. The main features of DC5 are:
 
-- **A blind mock dataset:** The DC5 mock dataset contains a hidden realization of the MeV sky. No information about the simulated sources is provided, other than the trigger times of the bursts.
+- **A blind mock dataset:** The DC5 mock dataset contains a hidden realization of the MeV sky. No information about the simulated sources is provided, other than the start times of the bursts, solar flares, and local particle events.
 - **Background models and analysis recommendations:** For the first time, background models are provided that can be used directly in fits to the data, together with recommended procedures for treating the background in different types of analyses (see [background-models](background-models/README.md)).
 - **Developing the source catalog workflow:** Starting from the provided starting source catalog, participants will build an updated source catalog based on the data. DC5 is an opportunity to develop the workflow that the science team will use to construct and maintain a COSI source catalog after launch, including validating new source detections, updating source parameters, sharing catalog updates with the collaboration, and determining when an updated catalog becomes the recommended team-wide model.
 - **Distribution through NASA HEASARC:** The DC5 data products are distributed through the NASA High Energy Astrophysics Science Archive Research Center ([HEASARC](https://heasarc.gsfc.nasa.gov/)), as the COSI flight data will be after launch.
@@ -46,7 +46,7 @@ DC5 is based on a mock dataset intended to mimic the real flight data. The mock 
 
 The DC5 data products are distributed through HEASARC. They include the mock dataset, the spacecraft orientation files, the instrument response files, the background models, and a starting source catalog. The data products are provided primarily in FITS format, with the exception of the starting source catalog, which is provided as an astromodels YAML file together with its associated input files. Instructions for accessing the data are given in the [data-products](data-products/README.md) directory. 
 
-The challenges are organized by science topic: Positrons, Nucleosynthesis, GRBs, Galactic, Extragalactic, and Dark Matter. The goals for each topic were defined by the corresponding COSI science groups, and they are described in the [Data Challenges](#data-challenges) section below.  
+The challenges are organized by science topic: Positrons, Nucleosynthesis, GRBs, Galactic, Extragalactic, Solar Flares, and Dark Matter. The goals for each topic were defined by the corresponding COSI science groups, and they are described in the [Data Challenges](#data-challenges) section below.  
 
 Users are encouraged to post feedback on the [Discussions](https://github.com/cositools/cosi-data-challenges/discussions) page. This can include solutions to specific challenges, questions, issues, etc.
 
@@ -73,7 +73,7 @@ If you have issues with the code, please submit a new issue in the [cosipy](http
 - **[Introduction to image deconvolution](image_deconvolution/README.md)** 
 
 ## Data Challenges
-DC5 is a blind challenge. The mock dataset contains a hidden realization of the MeV sky, and the number, positions, spectra, variability, and polarization of the simulated sources are not disclosed. Determining what the data contain is therefore a central part of the challenge, as it will be for the real flight data: which sources are detected, what their positions and morphologies are, how significant they are, and how well they are described by existing models.
+DC5 is a blind challenge. The mock dataset contains a hidden realization of the MeV sky, and the number, positions, spectra, variability, and polarization of the simulated sources are not disclosed, other than the start times of the bursts, solar flares, and local particle events. Determining what the data contain is therefore a central part of the challenge, as it will be for the real flight data: which sources are detected, what their positions and morphologies are, how significant they are, and how well they are described by existing models.
 
 Note that the simulated sky is not intended to be complete. While the mock dataset is designed to be broadly representative of the MeV sky, we did not attempt to include every source expected to be detected by COSI, nor to reproduce the expected source population as realistically as possible. Results from DC5 should therefore not be interpreted as predictions of the COSI source catalog.
 
@@ -100,7 +100,7 @@ Example 14: [Light curves](https://github.com/cositools/cosipy/tree/main/docs/tu
 Example 15: [Continuum background estimation](https://github.com/cositools/cosipy/blob/main/docs/tutorials/background_estimation/continuum_estimation/BG_estimationNN_example.ipynb) <br />
 Example 16: [Line background estimation](https://github.com/cositools/cosipy/blob/main/docs/tutorials/background_estimation/line_background/line_background_estimation_example_notebook.ipynb) <br />
 Example 17: [Transient background estimation](https://github.com/cositools/cosipy/blob/main/docs/tutorials/background_estimation/transient_background/Transient_background_example.ipynb) <br />
-Example 18: [Sensitivity calculator](https://github.com/cositools/cosipy/tree/develop/docs/tutorials/spectral_fits/Sensitivity_calculator)
+Example 18: [Sensitivity calculator](https://github.com/cositools/cosipy/tree/main/docs/tutorials/spectral_fits/Sensitivity_calculator)
 
 As a very first step, try working through some of the example notebooks. We highly recommend starting with the [dataIO](https://github.com/cositools/cosipy/tree/main/docs/tutorials/DataIO) notebook, as it describes the general handling of COSI data and is needed for almost all other notebooks. The challenges for the different science topics are described below, and you can start with whichever topic you are most interested in. The example notebooks demonstrate the basic tools needed to start on the respective challenges; however, new code and procedures may need to be developed to achieve all of the goals. 
 
@@ -198,8 +198,8 @@ GRBs are central to COSI's fourth key science goal: to probe the physics of mult
 - Search for other transient signals in the data
 - _Stretch goal:_ Develop techniques to classify transient events
 
-**Burst Times:** <br />
-Since the trigger times of bursts will generally be known from COSI's onboard trigger and from other observatories, we provide the start times (in seconds) of the GRBs and magnetar bursts in the mock dataset. No other information about the bursts (e.g. positions, durations, spectra, or polarization) is provided.
+**Burst and Particle Event Times:** <br />
+Since the trigger times of transient events will generally be known from COSI's onboard trigger and from other observatories, we provide the start times (in seconds) of the GRBs, magnetar bursts, and local particle events in the mock dataset. Local particle events are produced by electrons hitting the spacecraft, and are not astrophysical in origin. No other information about these events (e.g. positions, durations, spectra, or polarization) is provided.
 
 GRBs:
 - t = 1835759613.1 s
@@ -219,6 +219,14 @@ Magnetar bursts:
 - t = 1835488530.0 s
 - t = 1835533723.498 s
 - t = 1835640345.022513 s
+
+Local particle events:
+- t = 1835853130.7 s
+- t = 1835944184.0 s
+- t = 1835956054.5 s
+- t = 1836029592.8 s
+- t = 1836047581.0 s
+- t = 1836055159.5 s
 
 **The binned analysis will require the following detector response files:** 
 - ResponseContinuum.o3.e100_10000.b10log.s10396905069491.m2284.filtered.nonsparse.binnedimaging.imagingresponse.h5 <br />
@@ -275,6 +283,41 @@ While the main science goals for COSI are not directly related to many extragala
 - ResponseContinuum.o3.pol.e200_10000.b4.p12.relx.s10396905069491.m420.filtered.binnedpolarization.11D.h5 <br />
 
 Note: The second response file is used for polarization analysis.
+
+</details>
+
+<details>
+  <summary>Solar Flares</summary>
+  
+## Solar Flare Data Challenges
+
+Solar flares are an important additional science target for COSI, supported by a dedicated solar Science Enhancement Option (SEO) selected by NASA. A key objective is to search for signatures of accelerated ions in relatively weak flares.
+
+### DC5 Goals:
+- Detect and characterize the solar flares in the data
+- Search for gamma-ray line emission from the flares, and constrain the properties of the accelerated ions
+- Compare the line and bremsstrahlung emission, to study the relationship between accelerated ions and electrons
+- Measure the polarization of the flares, or place upper limits, to probe the electron anisotropy
+- _Stretch goal:_ Develop data products for use with standard solar spectroscopy tools
+
+**Solar Flare Times:** <br />
+Since the times of solar flares will generally be known from other observatories, we provide the start times (in seconds) of the solar flares in the mock dataset. No other information about the flares (e.g. durations, fluxes, spectra, or polarization) is provided.
+
+- t = 1835493435.0 s
+- t = 1836377671.0 s
+- t = 1837452207.0 s
+- t = 1838244386.0 s
+- t = 1840018995.0 s
+- t = 1841590980.0 s
+- t = 1842462945.0 s
+- t = 1843347195.0 s
+
+**The binned analysis will require the following detector response files:** 
+- ResponseContinuum.o3.e100_10000.b10log.s10396905069491.m2284.filtered.nonsparse.binnedimaging.imagingresponse.h5 <br />
+- ResponseContinuum.o3.pol.e200_10000.b4.p12.relx.s10396905069491.m420.filtered.binnedpolarization.11D.h5 <br />
+- Response511.o4.e509_513.s20881894470591.m2555.filtered.nonsparse.binnedimaging.imagingresponse.h5 <br />
+  
+Note: The second response file is used for polarization analysis and has fewer energy bins. The third response file is used for the 511 keV line. Searches for other lines may require a different response, and determining the appropriate response is part of the challenge.
 
 </details>
 
@@ -403,7 +446,7 @@ Previous, current, and planned releases are summarized below (click to expand):
     - Introduced more data selection methods.
     - Introduced initial tools enabling phase-resolved analysis. 
     - Expanded and enhanced the available toolset.        
-  - Results are summarized in the DC4 paper (Karwin et al. 2026, submitted to ApJS).
+  - Results are summarized in the DC4 paper (Karwin et al. 2027, submitted to ApJS).
 
 </details>
 
@@ -413,7 +456,7 @@ Previous, current, and planned releases are summarized below (click to expand):
   - Final release before launch :rocket:!
   - Designed as a realistic, end-to-end science exercise.
   - Blind mock dataset with 3 months of exposure:
-    - No information about the simulated sources is provided, other than the trigger times of the bursts.
+    - No information about the simulated sources is provided, other than the start times of the bursts, solar flares, and local particle events.
     - A starting source catalog (astromodels YAML file) mimics an initial model of the astrophysical sky.
   - Opportunity to develop the science team's workflow for constructing and maintaining a COSI source catalog.
   - First release of background models, together with recommendations for treating the background in different types of analyses.
@@ -423,6 +466,6 @@ Previous, current, and planned releases are summarized below (click to expand):
 
 ## Citing 
 If you make use of any of the data products from the COSI Data Challenges in a publication, please provide a link to this page and cite the following:
-1. The COSI Data Challenges paper: Karwin+26 (arXiv link to be added)
+1. The COSI Data Challenges paper: Karwin+27 (submitted to ApJS; the arXiv link will be added once available)
 2. The Zenodo release of the COSI Data Challenges: [Karwin+26](https://doi.org/10.5281/zenodo.20602657)
 3. The cosipy analysis library: [Martinez-Castellanos+23](https://pos.sissa.it/444/858) 
