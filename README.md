@@ -235,14 +235,15 @@ Note: The second response file is used for polarization analysis and has fewer e
   
 ## Solar Flare Data Challenges
 
-Solar flares are an important additional science target for COSI, supported by a dedicated solar Science Enhancement Option (SEO) selected by NASA. A key objective is to search for signatures of accelerated ions in relatively weak flares, using the narrow 2.223 MeV neutron-capture line.
+Solar flares are an important additional science target for COSI, supported by a dedicated solar Science Enhancement Option (SEO) selected by NASA. There is one Key Objective for solar science with COSI:
+1. Search for signatures of accelerated ions in relatively weak flares <br />
 
 ### DC5 Goals:
-- Detect the solar flares, using the known position of the Sun to select events and suppress the background
-- Search for the 2.223 MeV neutron-capture line, and compare its fluence (or upper limit) with the electron-bremsstrahlung fluence above 0.3 MeV
-- Search for nuclear de-excitation lines (e.g. the 4.438 MeV line from <sup>12</sup>C) and the 511 keV annihilation line
-- Measure the polarization of the bremsstrahlung emission, or place upper limits
-- _Stretch goal:_ Generate time-resolved count spectra and the corresponding response matrices for standard solar spectroscopy tools (e.g. [OSPEX](https://hesperia.gsfc.nasa.gov/ssw/packages/spex/doc/ospex_explanation.htm) and [sunkit-spex](https://sunkit-spex.readthedocs.io/en/stable/))
+- Detect and characterize the solar flares in the data
+- Search for gamma-ray line emission from the flares, and constrain the properties of the accelerated ions
+- Compare the line and bremsstrahlung emission, to study the relationship between accelerated ions and electrons
+- Measure the polarization of the flares, or place upper limits, to probe the electron anisotropy
+- _Stretch goal:_ Develop data products for use with standard solar spectroscopy tools
 
 **Solar Flare Times:** <br />
 Since the times of solar flares will generally be known from other observatories, we provide the start times (in seconds) of the solar flares in the mock dataset. No other information about the flares (e.g. durations, fluxes, spectra, or polarization) is provided.
@@ -261,7 +262,7 @@ Since the times of solar flares will generally be known from other observatories
 - ResponseContinuum.o3.pol.e200_10000.b4.p12.relx.s10396905069491.m420.filtered.binnedpolarization.11D.h5 <br />
 - Response511.o4.e509_513.s20881894470591.m2555.filtered.nonsparse.binnedimaging.imagingresponse.h5 <br />
   
-Note: The second response file is used for polarization analysis and has fewer energy bins. The third response file is used for the 511 keV line. Dedicated responses are not provided for the 2.223 MeV line or the nuclear de-excitation lines, and determining the best way to analyze them is part of the challenge.
+Note: The second response file is used for polarization analysis and has fewer energy bins. The third response file is used for the 511 keV line. Searches for other lines may require a different response, and determining the appropriate response is part of the challenge.
 
 </details>
 
