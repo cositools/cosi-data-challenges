@@ -1,6 +1,6 @@
 # Running the tutorial notebooks
 
-The cosipy library can be installed from source or using `pip`, as described in the [main installation instructions](https://cositools.github.io/cosipy/en/latest/install.html).
+The cosipy library can be installed from source or using `pip`, as described in the [main installation instructions](https://cositools-cosipy.readthedocs.io/en/latest/install.html).
 
 There are multiple ways to build a setup that will allow you to run the Jupyter notebooks shipped with this data challenge. Advanced users can pick their favorite methods. Here we described one simple way that works for beginners:
 
@@ -31,7 +31,7 @@ conda create -n cosipy_env -c conda-forge jupyterlab python=3.12 pip
 After it finishes, activate the environment:
 
 ```
-conda activate cosipy_test  
+conda activate cosipy_env  
 ```
 
 Note: make sure to re-activate your environment every time you start a new session.

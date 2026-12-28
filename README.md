@@ -100,7 +100,7 @@ Example 14: [Light curves](https://github.com/cositools/cosipy/tree/main/docs/tu
 Example 15: [Continuum background estimation](https://github.com/cositools/cosipy/blob/main/docs/tutorials/background_estimation/continuum_estimation/BG_estimationNN_example.ipynb) <br />
 Example 16: [Line background estimation](https://github.com/cositools/cosipy/blob/main/docs/tutorials/background_estimation/line_background/line_background_estimation_example_notebook.ipynb) <br />
 Example 17: [Transient background estimation](https://github.com/cositools/cosipy/blob/main/docs/tutorials/background_estimation/transient_background/Transient_background_example.ipynb) <br />
-Example 18: [Sensitivity calculator](https://github.com/cositools/cosipy/tree/develop/docs/tutorials/spectral_fits/Sensitivity_calculator)
+Example 18: [Sensitivity calculator](https://github.com/cositools/cosipy/tree/main/docs/tutorials/spectral_fits/Sensitivity_calculator)
 
 As a very first step, try working through some of the example notebooks. We highly recommend starting with the [dataIO](https://github.com/cositools/cosipy/tree/main/docs/tutorials/DataIO) notebook, as it describes the general handling of COSI data and is needed for almost all other notebooks. The challenges for the different science topics are described below, and you can start with whichever topic you are most interested in. The example notebooks demonstrate the basic tools needed to start on the respective challenges; however, new code and procedures may need to be developed to achieve all of the goals. 
 
@@ -446,7 +446,7 @@ Previous, current, and planned releases are summarized below (click to expand):
     - Introduced more data selection methods.
     - Introduced initial tools enabling phase-resolved analysis. 
     - Expanded and enhanced the available toolset.        
-  - Results are summarized in the DC4 paper (Karwin et al. 2026, submitted to ApJS).
+  - Results are summarized in the DC4 paper (Karwin et al. 2027, submitted to ApJS).
 
 </details>
 
@@ -466,6 +466,6 @@ Previous, current, and planned releases are summarized below (click to expand):
 
 ## Citing 
 If you make use of any of the data products from the COSI Data Challenges in a publication, please provide a link to this page and cite the following:
-1. The COSI Data Challenges paper: Karwin+26 (arXiv link to be added)
+1. The COSI Data Challenges paper: Karwin+27 (submitted to ApJS; the arXiv link will be added once available)
 2. The Zenodo release of the COSI Data Challenges: [Karwin+26](https://doi.org/10.5281/zenodo.20602657)
 3. The cosipy analysis library: [Martinez-Castellanos+23](https://pos.sissa.it/444/858) 

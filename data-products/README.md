@@ -78,6 +78,8 @@ extended_source_response_Al26_merged.h5.gz <br />
 extended_source_response_Ti44_merged.h5.gz <br />
 extended_source_response_Fe60_low_merged.h5.gz <br />
 extended_source_response_Fe60_high_merged.h5.gz <br />
+
+> **Placeholder:** The response file names on HEASARC will be added here.
 </details>
 
 <details>
