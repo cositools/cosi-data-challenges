@@ -446,7 +446,7 @@ Previous, current, and planned releases are summarized below (click to expand):
     - Introduced more data selection methods.
     - Introduced initial tools enabling phase-resolved analysis. 
     - Expanded and enhanced the available toolset.        
-  - Results are summarized in the DC4 paper (Karwin et al. 2026, submitted to ApJS).
+  - Results are summarized in the DC4 paper (Karwin et al. 2027, submitted to ApJS).
 
 </details>
 
@@ -466,6 +466,6 @@ Previous, current, and planned releases are summarized below (click to expand):
 
 ## Citing 
 If you make use of any of the data products from the COSI Data Challenges in a publication, please provide a link to this page and cite the following:
-1. The COSI Data Challenges paper: Karwin+27 (in preparation; the arXiv link will be added once available)
+1. The COSI Data Challenges paper: Karwin+27 (submitted to ApJS; the arXiv link will be added once available)
 2. The Zenodo release of the COSI Data Challenges: [Karwin+26](https://doi.org/10.5281/zenodo.20602657)
 3. The cosipy analysis library: [Martinez-Castellanos+23](https://pos.sissa.it/444/858) 
