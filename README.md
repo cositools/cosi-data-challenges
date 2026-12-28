@@ -34,7 +34,7 @@ Welcome to the fifth COSI Data Challenge (DC5)! The COSI Data Challenges are rel
 
 DC5 is the final Data Challenge before launch, and it is designed as a realistic, end-to-end science exercise. As with the real flight data, the astrophysical content of the DC5 dataset is not known in advance. Participants must determine which sources are present and characterize them, using the instrument response, the spacecraft orientation, background models, and a starting source catalog. The main features of DC5 are:
 
-- **A blind mock dataset:** The DC5 mock dataset contains a hidden realization of the MeV sky. No information about the simulated sources is provided, other than the trigger times of the bursts.
+- **A blind mock dataset:** The DC5 mock dataset contains a hidden realization of the MeV sky. No information about the simulated sources is provided, other than the start times of the bursts and solar flares.
 - **Background models and analysis recommendations:** For the first time, background models are provided that can be used directly in fits to the data, together with recommended procedures for treating the background in different types of analyses (see [background-models](background-models/README.md)).
 - **Developing the source catalog workflow:** Starting from the provided starting source catalog, participants will build an updated source catalog based on the data. DC5 is an opportunity to develop the workflow that the science team will use to construct and maintain a COSI source catalog after launch, including validating new source detections, updating source parameters, sharing catalog updates with the collaboration, and determining when an updated catalog becomes the recommended team-wide model.
 - **Distribution through NASA HEASARC:** The DC5 data products are distributed through the NASA High Energy Astrophysics Science Archive Research Center ([HEASARC](https://heasarc.gsfc.nasa.gov/)), as the COSI flight data will be after launch.
@@ -73,7 +73,7 @@ If you have issues with the code, please submit a new issue in the [cosipy](http
 - **[Introduction to image deconvolution](image_deconvolution/README.md)** 
 
 ## Data Challenges
-DC5 is a blind challenge. The mock dataset contains a hidden realization of the MeV sky, and the number, positions, spectra, variability, and polarization of the simulated sources are not disclosed. Determining what the data contain is therefore a central part of the challenge, as it will be for the real flight data: which sources are detected, what their positions and morphologies are, how significant they are, and how well they are described by existing models.
+DC5 is a blind challenge. The mock dataset contains a hidden realization of the MeV sky, and the number, positions, spectra, variability, and polarization of the simulated sources are not disclosed, other than the start times of the bursts and solar flares. Determining what the data contain is therefore a central part of the challenge, as it will be for the real flight data: which sources are detected, what their positions and morphologies are, how significant they are, and how well they are described by existing models.
 
 Note that the simulated sky is not intended to be complete. While the mock dataset is designed to be broadly representative of the MeV sky, we did not attempt to include every source expected to be detected by COSI, nor to reproduce the expected source population as realistically as possible. Results from DC5 should therefore not be interpreted as predictions of the COSI source catalog.
 
@@ -198,8 +198,8 @@ GRBs are central to COSI's fourth key science goal: to probe the physics of mult
 - Search for other transient signals in the data
 - _Stretch goal:_ Develop techniques to classify transient events
 
-**Burst Times:** <br />
-Since the trigger times of bursts will generally be known from COSI's onboard trigger and from other observatories, we provide the start times (in seconds) of the GRBs and magnetar bursts in the mock dataset. No other information about the bursts (e.g. positions, durations, spectra, or polarization) is provided.
+**Burst and Solar Flare Times:** <br />
+Since the times of bursts and solar flares will generally be known from COSI's onboard trigger and from other observatories, we provide the start times (in seconds) of the GRBs, magnetar bursts, and solar flares in the mock dataset. No other information about these events (e.g. positions, durations, spectra, or polarization) is provided.
 
 GRBs:
 - t = 1835759613.1 s
@@ -219,6 +219,18 @@ Magnetar bursts:
 - t = 1835488530.0 s
 - t = 1835533723.498 s
 - t = 1835640345.022513 s
+
+Solar flares:
+- t = 1835493435.0 s
+- t = 1836377671.0 s
+- t = 1837452207.0 s
+- t = 1838244386.0 s
+- t = 1840018995.0 s
+- t = 1841590980.0 s
+- t = 1842462945.0 s
+- t = 1843347195.0 s
+
+The mock dataset also contains local particle events, produced by electrons hitting the spacecraft. Their times are not provided, since identifying and classifying these events is part of the challenge.
 
 **The binned analysis will require the following detector response files:** 
 - ResponseContinuum.o3.e100_10000.b10log.s10396905069491.m2284.filtered.nonsparse.binnedimaging.imagingresponse.h5 <br />
@@ -413,7 +425,7 @@ Previous, current, and planned releases are summarized below (click to expand):
   - Final release before launch :rocket:!
   - Designed as a realistic, end-to-end science exercise.
   - Blind mock dataset with 3 months of exposure:
-    - No information about the simulated sources is provided, other than the trigger times of the bursts.
+    - No information about the simulated sources is provided, other than the start times of the bursts and solar flares.
     - A starting source catalog (astromodels YAML file) mimics an initial model of the astrophysical sky.
   - Opportunity to develop the science team's workflow for constructing and maintaining a COSI source catalog.
   - First release of background models, together with recommendations for treating the background in different types of analyses.
