@@ -235,8 +235,7 @@ Note: The second response file is used for polarization analysis and has fewer e
   
 ## Solar Flare Data Challenges
 
-Solar flares are an important additional science target for COSI, supported by a dedicated solar Science Enhancement Option (SEO) selected by NASA. There is one Key Objective for solar science with COSI:
-1. Search for signatures of accelerated ions in relatively weak flares <br />
+Solar flares are an important additional science target for COSI, supported by a dedicated solar Science Enhancement Option (SEO) selected by NASA. A key objective is to search for signatures of accelerated ions in relatively weak flares.
 
 ### DC5 Goals:
 - Detect and characterize the solar flares in the data
