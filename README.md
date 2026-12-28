@@ -46,7 +46,7 @@ DC5 is based on a mock dataset intended to mimic the real flight data. The mock 
 
 The DC5 data products are distributed through HEASARC. They include the mock dataset, the spacecraft orientation files, the instrument response files, the background models, and a starting source catalog. The data products are provided primarily in FITS format, with the exception of the starting source catalog, which is provided as an astromodels YAML file together with its associated input files. Instructions for accessing the data are given in the [data-products](data-products/README.md) directory. 
 
-The challenges are organized by science topic: Positrons, Nucleosynthesis, GRBs, Galactic, Extragalactic, and Dark Matter. The goals for each topic were defined by the corresponding COSI science groups, and they are described in the [Data Challenges](#data-challenges) section below.  
+The challenges are organized by science topic: Positrons, Nucleosynthesis, GRBs, Solar Flares, Galactic, Extragalactic, and Dark Matter. The goals for each topic were defined by the corresponding COSI science groups, and they are described in the [Data Challenges](#data-challenges) section below.  
 
 Users are encouraged to post feedback on the [Discussions](https://github.com/cositools/cosi-data-challenges/discussions) page. This can include solutions to specific challenges, questions, issues, etc.
 
@@ -198,8 +198,8 @@ GRBs are central to COSI's fourth key science goal: to probe the physics of mult
 - Search for other transient signals in the data
 - _Stretch goal:_ Develop techniques to classify transient events
 
-**Burst and Solar Flare Times:** <br />
-Since the times of bursts and solar flares will generally be known from COSI's onboard trigger and from other observatories, we provide the start times (in seconds) of the GRBs, magnetar bursts, and solar flares in the mock dataset. No other information about these events (e.g. positions, durations, spectra, or polarization) is provided.
+**Burst Times:** <br />
+Since the trigger times of bursts will generally be known from COSI's onboard trigger and from other observatories, we provide the start times (in seconds) of the GRBs and magnetar bursts in the mock dataset. No other information about the bursts (e.g. positions, durations, spectra, or polarization) is provided.
 
 GRBs:
 - t = 1835759613.1 s
@@ -220,7 +220,31 @@ Magnetar bursts:
 - t = 1835533723.498 s
 - t = 1835640345.022513 s
 
-Solar flares:
+The mock dataset also contains local particle events, produced by electrons hitting the spacecraft. Their times are not provided, since identifying and classifying these events is part of the challenge.
+
+**The binned analysis will require the following detector response files:** 
+- ResponseContinuum.o3.e100_10000.b10log.s10396905069491.m2284.filtered.nonsparse.binnedimaging.imagingresponse.h5 <br />
+- ResponseContinuum.o3.pol.e200_10000.b4.p12.relx.s10396905069491.m420.filtered.binnedpolarization.11D.h5 <br />
+  
+Note: The second response file is used for polarization analysis and has fewer energy bins.
+
+</details>
+
+<details>
+  <summary>Solar Flares</summary>
+  
+## Solar Flare Data Challenges
+
+While the main science goals for COSI are not directly related to solar flares, there is no doubt that COSI's unique energy range will bring compelling new observations.
+
+### DC5 Goals:
+- Detect the solar flares, and measure their light curves
+- Measure the spectra of the flares, and search for line emission
+- Measure the polarization (fraction and angle) of the flares, or place upper limits
+
+**Solar Flare Times:** <br />
+Since the times of solar flares will generally be known from other observatories, we provide the start times (in seconds) of the solar flares in the mock dataset. No other information about the flares (e.g. durations, fluxes, spectra, or polarization) is provided.
+
 - t = 1835493435.0 s
 - t = 1836377671.0 s
 - t = 1837452207.0 s
@@ -230,13 +254,11 @@ Solar flares:
 - t = 1842462945.0 s
 - t = 1843347195.0 s
 
-The mock dataset also contains local particle events, produced by electrons hitting the spacecraft. Their times are not provided, since identifying and classifying these events is part of the challenge.
-
 **The binned analysis will require the following detector response files:** 
 - ResponseContinuum.o3.e100_10000.b10log.s10396905069491.m2284.filtered.nonsparse.binnedimaging.imagingresponse.h5 <br />
 - ResponseContinuum.o3.pol.e200_10000.b4.p12.relx.s10396905069491.m420.filtered.binnedpolarization.11D.h5 <br />
   
-Note: The second response file is used for polarization analysis and has fewer energy bins.
+Note: The second response file is used for polarization analysis and has fewer energy bins. Analyses of line emission may require a different response.
 
 </details>
 
