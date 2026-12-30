@@ -40,7 +40,7 @@ DC5 is the final Data Challenge before launch, and it is designed as a realistic
 - **Distribution through NASA HEASARC:** The DC5 data products are distributed through the NASA High Energy Astrophysics Science Archive Research Center ([HEASARC](https://heasarc.gsfc.nasa.gov/)), as the COSI flight data will be after launch.
 
 ## Getting Started 
-The only software requirement for DC5 is [cosipy](https://github.com/cositools/cosipy/tree/main). A general introduction to cosipy, including installation instructions, can be found in the [cosipy-intro](cosipy-intro/README.md) directory. For a general introduction to analyzing data from Compton telescopes, see [Compton-telescope-data-analysis-intro](Compton-telescope-data-analysis-intro/README.md). Note that cosipy is part of the larger COSITools, which is a broad collection of COSI data analysis tools, documentation, and verification datasets. COSITools can be installed by following the installation instructions [here](https://github.com/cositools/cosi-setup). This also includes MEGAlib, which is the main software program used for running simulations. However, unless you need MEGAlib and/or COSITools for other reasons, we highly recommend installing only cosipy.    
+The only software requirement for DC5 is [cosipy](https://github.com/cositools/cosipy/tree/main). A general introduction to COSIPy, including installation instructions, can be found in the [cosipy-intro](cosipy-intro/README.md) directory. For a general introduction to analyzing data from Compton telescopes, see [Compton-telescope-data-analysis-intro](Compton-telescope-data-analysis-intro/README.md). Note that COSIPy is part of the larger COSItools, which is a broad collection of COSI data analysis tools, documentation, and verification datasets. COSItools can be installed by following the installation instructions [here](https://github.com/cositools/cosi-setup). This also includes MEGAlib, which is the main software program used for running simulations. However, unless you need MEGAlib and/or COSItools for other reasons, we highly recommend installing only [cosipy](https://github.com/cositools/cosipy/tree/main).    
 
 DC5 is based on a mock dataset intended to mimic the real flight data. The mock dataset is simulated using 3 months of exposure time, for an equatorial orbit at an altitude of 530 km, with a pointing that rocks between $\pm 22^\circ$ from the Earth zenith. It includes the emission from all simulated astrophysical sources together with the full background. Details of the simulations and the data products are provided in the [data-products](data-products/README.md) directory.
 
@@ -50,21 +50,21 @@ The challenges are organized by science topic: Positrons, Nucleosynthesis, GRBs,
 
 Users are encouraged to post feedback on the [Discussions](https://github.com/cositools/cosi-data-challenges/discussions) page. This can include solutions to specific challenges, questions, issues, etc.
 
-In summary, to get started with DC5, install cosipy, familiarize yourself with the [data-products](data-products/README.md) and [background-models](background-models/README.md) pages, and then start working through the [Data Challenges](#data-challenges) described below. 
+In summary, to get started with DC5, install COSIPy, familiarize yourself with the [data-products](data-products/README.md) and [background-models](background-models/README.md) pages, and then start working through the [Data Challenges](#data-challenges) described below. 
 
 ## System Requirements
-We have made substantial efforts to optimize cosipy for accessibility and performance. However, due to the high-dimensional instrument response and the computational demands of full analyses, running the complete Data Challenge workflows and achieving COSI's full analysis potential will typically require access to a computing cluster or a high-performance workstation.
+We have made substantial efforts to optimize COSIPy for accessibility and performance. However, due to the high-dimensional instrument response and the computational demands of full analyses, running the complete Data Challenge workflows and achieving COSI's full analysis potential will typically require access to a computing cluster or a high-performance workstation.
 
 That said, many components of the Data Challenges can be run on a personal laptop with at least 16 GB of RAM. Users working on laptops may encounter runtime or memory limitations for more advanced or large-scale analyses.
 
 If you experience performance or memory issues, please let us know. We are continuously working to improve efficiency and usability.
 
 ## Getting Help
-If you have issues with the code, please submit a new issue in the [cosipy](https://github.com/cositools/cosipy/tree/main) repository. If you have general feedback or need further assistance, please reach out to the COSI Data Challenges team lead, Chris Karwin ([ckarwin@clemson.edu](mailto:ckarwin@clemson.edu)), the cosipy implementation lead, Israel Martinez-Castellanos ([israel.martinezcastellanos@nasa.gov](mailto:israel.martinezcastellanos@nasa.gov)), or the pipeline development lead, Carolyn Kierans ([carolyn.a.kierans@nasa.gov](mailto:carolyn.a.kierans@nasa.gov)).
+If you have issues with the code, please submit a new issue in the [cosipy](https://github.com/cositools/cosipy/tree/main) repository. If you have general feedback or need further assistance, please reach out to the COSI Data Challenges team lead, Chris Karwin ([ckarwin@clemson.edu](mailto:ckarwin@clemson.edu)), the COSIPy implementation lead, Israel Martinez-Castellanos ([israel.martinezcastellanos@nasa.gov](mailto:israel.martinezcastellanos@nasa.gov)), or the COSI Pipeline Co-lead, Carolyn Kierans ([carolyn.a.kierans@nasa.gov](mailto:carolyn.a.kierans@nasa.gov)).
 
 ## Reference Guides
 - **[Introduction to Compton telescope data analysis](Compton-telescope-data-analysis-intro/README.md)**
-- **[Introduction to cosipy](cosipy-intro/README.md)**
+- **[Introduction to COSIPy](cosipy-intro/README.md)**
 - **[Simplified 2D tutorials](https://github.com/israelmcmc/gammaraytoys/tree/main/docs/tutorials)** (from the **[Gamma-ray Toys](https://github.com/israelmcmc/gammaraytoys/tree/main)** repository)
 - **[Background models and analysis recommendations](background-models/README.md)**
 - **[Summary of background simulations](background-simulations/README.md)**
@@ -81,7 +81,7 @@ Note that the simulated sky is not intended to be complete. While the mock datas
 
 **Unblinding:** The true input models of the mock dataset will be made publicly available six months after the release of DC5. Participants who would like to validate their analyses against known inputs can use the DC4 simulations, which are available from the [DC4 release](https://github.com/cositools/cosi-data-challenges/tree/data_challenge_4.2).
 
-**Example notebooks:** We have created example Jupyter notebooks demonstrating some of the basic tools needed to complete the Data Challenges. They are available as part of the cosipy release and are listed below. If you haven't worked with Jupyter before, you can find some help [here](cosipy-intro/notebook_help.md). <br /> 
+**Example notebooks:** We have created example Jupyter notebooks demonstrating some of the basic tools needed to complete the Data Challenges. They are available as part of the COSIPy release and are listed below. If you haven't worked with Jupyter before, you can find some help [here](cosipy-intro/notebook_help.md). <br /> 
 
 Example 1: [dataIO](https://github.com/cositools/cosipy/tree/main/docs/tutorials/DataIO/DataIO_example.ipynb) <br />
 Example 2: [detector response](https://github.com/cositools/cosipy/blob/main/docs/tutorials/response/DetectorResponse.ipynb) <br />
@@ -104,10 +104,10 @@ Example 18: [Sensitivity calculator](https://github.com/cositools/cosipy/tree/ma
 
 As a very first step, try working through some of the example notebooks. We highly recommend starting with the [dataIO](https://github.com/cositools/cosipy/tree/main/docs/tutorials/DataIO) notebook, as it describes the general handling of COSI data and is needed for almost all other notebooks. The challenges for the different science topics are described below, and you can start with whichever topic you are most interested in. The example notebooks demonstrate the basic tools needed to start on the respective challenges; however, new code and procedures may need to be developed to achieve all of the goals. 
 
-If you are interested in exploring other science models, you can use the source injector (see the source injector examples). If you are interested in getting more involved in cosipy development, see the [Known Caveats and Limitations](#known-caveats-and-limitations) section at the bottom of this page, as well as the bottom of the [cosipy-intro](cosipy-intro/README.md) page, which outlines some of the priority areas for the next stages of development. 
+If you are interested in exploring other science models, you can use the source injector (see the source injector examples). If you are interested in getting more involved in COSIPy development, see the [Known Caveats and Limitations](#known-caveats-and-limitations) section at the bottom of this page, as well as the bottom of the [cosipy-intro](cosipy-intro/README.md) page, which outlines some of the priority areas for the next stages of development. 
 
 **Binned vs. Unbinned Analyses:** <br />
-cosipy supports both binned and unbinned analyses. The choice of which type of analysis to perform depends on the scientific objectives, and we leave this decision to the user. However, the memory and compute requirements of these analyses differ and may be a limitation for some users.
+COSIPy supports both binned and unbinned analyses. The choice of which type of analysis to perform depends on the scientific objectives, and we leave this decision to the user. However, the memory and compute requirements of these analyses differ and may be a limitation for some users.
 
 **Configuration Files:** <br />
 For binned analyses, the data binning is configured via YAML files, as demonstrated in the [dataIO](https://github.com/cositools/cosipy/tree/main/docs/tutorials/DataIO) tutorial (and others). **The data binning must match the response binning, so the YAML configuration files must be set accordingly when working with the DC5 data.** The [detector response](https://github.com/cositools/cosipy/blob/main/docs/tutorials/response/DetectorResponse.ipynb) tutorial shows how to determine the response binning. Note that the Compton scattering angle ($\phi$) bins of the DC5 response files are 6 degrees wide, whereas some of the older tutorials use 5 degree bins. 
@@ -344,11 +344,11 @@ Note: Searches for DM line signals may require a different response, and determi
 </details>
 
 ## Known Caveats and Limitations
-The items listed here are some of the current priorities for development. They can be considered as extra or advanced challenges, and anybody is welcome to work on them, with the ultimate goal of implementing the software solutions in cosipy. Also see the bottom of the [cosipy-intro](cosipy-intro/README.md) page for a related discussion of the next steps of development.
+The items listed here are some of the current priorities for development. They can be considered as extra or advanced challenges, and anybody is welcome to work on them, with the ultimate goal of implementing the software solutions in COSIPy. Also see the bottom of the [cosipy-intro](cosipy-intro/README.md) page for a related discussion of the next steps of development.
  
 - **The spacecraft orientation files do not include the effects of Earth's rotation.** When converting the spacecraft pointing to celestial coordinates, the effects of Earth's rotation were omitted. Consequently, the SAA cuts are effectively applied at the same location relative to the simulated pointing pattern on each orbit, which reduces the exposure toward the Galactic center compared with that expected in flight. Although this does not prevent the dataset from supporting analysis development and validation, it limits the realism of the simulated exposure.
 - **The energy binning of the response is coarse.** The response is calculated in a limited number of true-energy bins (e.g. ten bins between 0.1 and 10 MeV for continuum sources), and it is effectively averaged within each bin. When the source spectrum varies significantly within a bin, for example near a spectral cutoff, the predicted counts and the inferred flux can be biased. Finer energy binning, or an unbinned analysis, will mitigate this effect.
-- **It is not currently possible to simultaneously fit continuum and line components in binned analyses.** Separate response files are provided for different emission components (i.e. continuum, 511 keV, <sup>26</sup>Al, etc.), and with the current binned analysis setup in cosipy, the data binning needs to match the response binning, so only a single component can be analyzed at a time. Possible solutions include:
+- **It is not currently possible to simultaneously fit continuum and line components in binned analyses.** Separate response files are provided for different emission components (i.e. continuum, 511 keV, <sup>26</sup>Al, etc.), and with the current binned analysis setup in COSIPy, the data binning needs to match the response binning, so only a single component can be analyzed at a time. Possible solutions include:
   - Creating a single response that combines multiple components
   - Creating a class that automatically matches an input model with the corresponding response
   - Reparameterizing the response in a way that prevents this issue 
@@ -357,7 +357,7 @@ The items listed here are some of the current priorities for development. They c
 - **Source confusion must be taken into account.** Because each Compton event constrains the photon direction only to an event circle, which can span a large region of the sky, the analysis of any individual source must account for the contributions from other sources. This motivates global fits based on a source catalog.
 - **The polarization degrees measured using the maximum likelihood method are underestimated due to the coarse response bins.** The ASAD and Stokes parameters methods are currently the most accurate and should be used to make science predictions. The maximum likelihood method is expected to be the most sensitive once an unbinned polarization response is available.
 - **The way in which parameters are configured needs to be refined, and more callable scripts need to be added.** By callable scripts we mean command-line tools that perform common tasks, such as producing light curves and spectra.  
-- **The tools still need to be further stressed to find limitations.** The COSI pipeline team has been rapidly developing the cosipy library in preparation for the mission. Our aim is to make this library robust, sustainable, and highly user-friendly. Through more user interaction and feedback, we can better learn where the code is working well and where it breaks down.
+- **The tools still need to be further stressed to find limitations.** The COSI pipeline team has been rapidly developing the COSIPy library in preparation for the mission. Our aim is to make this library robust, sustainable, and highly user-friendly. Through more user interaction and feedback, we can better learn where the code is working well and where it breaks down.
 
 ## Releases
 Previous, current, and planned releases are summarized below (click to expand):
@@ -380,14 +380,14 @@ Previous, current, and planned releases are summarized below (click to expand):
   <summary>Data Challenge 2 (<a href="https://github.com/cositools/cosi-data-challenges/tree/data_challenge_2.0">link</a>): March 2024</summary>
   
   - Focused on COSI SMEX mission.
-  - First (alpha) release of cosipy. 
+  - First (alpha) release of COSIPy. 
   - Data challenges for all the main science groups (none for dark matter and solar).
   - All models and challenges provided by respective COSI science teams.
   - Uses 3 months of observations, for an equatorial orbit at 550 km, with a zenith pointing. 
   - All background components are included, except for SAA passage (i.e. trapped cosmic rays).
     - Background also includes time variability from changing geomagnetic cutoff.
   - We simulated 12 background components, and 30 unique sources, running 49 different source simulations in total (using multiple models for some of the sources).
-  - Contains 8 main tutorials demonstrating all the tools/methods needed for completing the challenges, included as part of the cosipy release:
+  - Contains 8 main tutorials demonstrating all the tools/methods needed for completing the challenges, included as part of the COSIPy release:
     - dataIO
     - detector response
     - GRB localization (TS maps)
@@ -410,18 +410,18 @@ Previous, current, and planned releases are summarized below (click to expand):
   - Used detailed COSI SMEX mass model.
   - Simulated all background components in low-Earth orbit, including variability from geomagnetic cutoff, long-term buildup, and full SAA passage.
     - Background also includes the Galactic diffuse continuum for the first time. 
-  - New methods in both MEGAlib and cosipy to account for Earth occultation with a non-zenith pointing. 
+  - New methods in both MEGAlib and COSIPy to account for Earth occultation with a non-zenith pointing. 
   - First time including polarization.
   - Restructuring and refinement of the cosi-data-challenges repository.
   - Simulated 45 unique sources, running 75 different source simulations in total (using multiple models for some of the sources).
-  - Numerous improvements to cosipy:
+  - Numerous improvements to COSIPy:
     - First version of source injector.
     - New implementation of Earth occultation in point source response.
     - First polarization tools.
     - New methods to estimate the background for continuum sources and line sources.
     - Refinements and further developments of imaging class.
     - New extended source response class.
-  - Contains 4 new tutorials (in addition to the ones released with DC2) demonstrating the tools/methods needed for completing the challenges, included as part of the cosipy release:
+  - Contains 4 new tutorials (in addition to the ones released with DC2) demonstrating the tools/methods needed for completing the challenges, included as part of the COSIPy release:
     - Source injector
     - Polarization (ASAD method)
     - Continuum background estimation
@@ -437,7 +437,7 @@ Previous, current, and planned releases are summarized below (click to expand):
     - For DC4 we produced 24 new source simulations plus updated simulations for most background components. 
     - DC4 uses the same inputs as DC3, i.e., same mass model, orientation file, detector effects engine, etc.
     - Response files are also the same, but the formatting has been optimized.
-  - Substantial changes to cosipy, including:
+  - Substantial changes to COSIPy, including:
     - Refactored the entire library to improve modularity by implementing an interface-based design. As the codebase continues to grow in complexity, this was necessary to ensure long-term maintainability and sustainability.
     - Optimized many components of the code to improve performance and reduce memory usage. 
     - Introduced unbinned analysis for the first time, employing a neural network–based response approximation and background estimation. 
@@ -468,4 +468,4 @@ Previous, current, and planned releases are summarized below (click to expand):
 If you make use of any of the data products from the COSI Data Challenges in a publication, please provide a link to this page and cite the following:
 1. The COSI Data Challenges paper: Karwin+27 (submitted to ApJS; the arXiv link will be added once available)
 2. The Zenodo release of the COSI Data Challenges: [Karwin+26](https://doi.org/10.5281/zenodo.20602657)
-3. The cosipy analysis library: [Martinez-Castellanos+23](https://pos.sissa.it/444/858) 
+3. The COSIPy analysis library: [Martinez-Castellanos+23](https://pos.sissa.it/444/858) 
