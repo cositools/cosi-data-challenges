@@ -1,32 +1,32 @@
-# Introduction to cosipy
+# Introduction to COSIPy
 
-The cosipy library is [COSI](https://cosi.ssl.berkeley.edu)'s high-level analysis software. It allows you to extract imaging and spectral information from the data, as well as to perform statistical model comparisons. The cosipy products are meant to be ready for interpretation.
+The COSIPy library is [COSI](https://cosi.ssl.berkeley.edu)'s high-level analysis software. It allows you to extract imaging and spectral information from the data, as well as to perform statistical model comparisons. The COSIPy products are meant to be ready for interpretation.
 
 The main repository is hosted at https://github.com/cositools/cosipy
 
-Here we explain how cosipy works internally, including the statistical analysis. We also end with a note on the next steps for cosipy.
+Here we explain how COSIPy works internally, including the statistical analysis. We also end with a note on the next steps for COSIPy.
 
-For the cosipy installation and usage instructions please refer to the main [cosipy documentation](https://cositools-cosipy.readthedocs.io/en/latest/).
+For the COSIPy installation and usage instructions please refer to the main [COSIPy documentation](https://cositools-cosipy.readthedocs.io/en/latest/).
 
-## cosipy and COSITools
+## COSIPy and COSItools
 
-COSItools is the collection of all COSI data-analysis tools, including raw data formatting, calibration, reconstructions, and simulations. The cosipy library is the final of all the steps in the pipeline, shown in the following diagram as the "High-level Data Analysis" block
+COSItools is the collection of all COSI data-analysis tools, including raw data formatting, calibration, reconstruction, and simulations. The COSIPy library is the final of all the steps in the pipeline, shown in the following diagram as the "High-level Data Analysis" block
 
 <img src="figures/cosi-pipelines-diagram.png" alt="the full COSI pipelines" width="500"/>
 
-The cosipy inputs are the calibrated and reconstructed data, the spacecraft orientation history, and MEGAlib's event-by-event simulations. Cosipy combines these data using statistical tools to infer physical information, such as spectra and images, and obtain model comparison statistics. These then need to be interpreted by the user.
+The COSIPy inputs are the calibrated and reconstructed data, the spacecraft orientation history, and MEGAlib's event-by-event simulations. COSIPy combines these data using statistical tools to infer physical information, such as spectra and images, and obtain model comparison statistics. These then need to be interpreted by the user.
 
-The cosipy library is open-source and written in Python.
+The COSIPy library is open-source and written in Python.
 
-## The cosipy analysis
+## The COSIPy analysis
 
-Cosipy uses a likelihood-based forward-folding technique. This means that different source hypotheses are convolved with the instrument response in order to obtain the expected data. The expectation is directly compared to the observed data to evaluate the likelihood that the source hypothesis explains the observations, and therefore find the best model. In the following section, we explain what we actually mean by all of this! 
+COSIPy uses a likelihood-based forward-folding technique. This means that different source hypotheses are convolved with the instrument response in order to obtain the expected data. The expectation is directly compared to the observed data to evaluate the likelihood that the source hypothesis explains the observations, and therefore find the best model. In the following section, we explain what we actually mean by all of this! 
 
 You can also explore how the analysis works through a series of [tutorials](https://github.com/israelmcmc/gammaraytoys/tree/main/docs/tutorials) in a simplified 2D world in the [gamma-ray toys](https://github.com/israelmcmc/gammaraytoys) repository. 
 
 ### Likelihood analysis
 
-Every analysis in cosipy is based on the following likelihood function:
+Every analysis in COSIPy is based on the following likelihood function:
 
 <img src="figures/likelihood.png" alt="Poisson likelihood" width="500"/>
 
@@ -100,7 +100,7 @@ For simplicity, we have assumed that the spacecraft is fixed in an inertial refe
 
 ## Unbinned analysis
 
-In version 0.4, cosipy added the ability to perform an unbinned analysis, i.e., using event-by-event information rather than first binning events into a counts histogram. While this method applies to the full Compton data space, we illustrate the key ideas here using a simple toy model: a Gaussian signal on top of a flat background.
+In version 0.4, COSIPy added the ability to perform an unbinned analysis, i.e., using event-by-event information rather than first binning events into a counts histogram. While this method applies to the full Compton data space, we illustrate the key ideas here using a simple toy model: a Gaussian signal on top of a flat background.
 
 <img src="figures/unbinned/toy_model.png" alt="" width="600"/>
 
@@ -128,9 +128,9 @@ Some remarks about unbinned analyses that sometimes cause confusion:
     - Our current binned analysis is considerably coarser than it should be --compared to COSI's resolution-- which directly leads to known systematics.
     - Although the cost of the unbinned analysis is significantly higher than our current coarse analysis, it should be compared to a hypothetical finely binned analysis.
 
-## The cosipy modules, inputs and outputs
+## The COSIPy modules, inputs and outputs
 
-In cosipy, different modules are combined to perform the implementation of the likelihood computation described above.
+In COSIPy, different modules are combined to perform the implementation of the likelihood computation described above.
 
 - The DataIO module performs the binning of the data ($n_i$). 
 - The Spacecraft File module keeps track of the spacecraft orientation, so we can transform galactic coordinates to detector coordinates.
@@ -145,7 +145,7 @@ The likelihood is then maximized by other modules, which have different goals:
 - Image deconvolution: the sky model is discretized, effectively having one free parameter for every sky pixel and energy bin. The main advantage is that is it not model-dependent; the main disadvantage is that it is hard to estimate errors due to the high correlation between the different parameters.
 - Polarization: fit the polarization angle and polarization degree.
 
-Cosipy provides a "source injector" which packages the expected excess into a standard data format, which effectively be used to simulate a source without running the event-by-event Monte Carlo in MEGALib.
+COSIPy provides a "source injector" which packages the expected excess into a standard data format, which effectively be used to simulate a source without running the event-by-event Monte Carlo in MEGALib.
 
 Internally, all modules handle the data using the objects:
 
@@ -156,9 +156,9 @@ Internally, all modules handle the data using the objects:
 
 ## Interfaces and protocols
 
-With the intention of allowing developers and users to easily try different versions of every component needed to compute the likelihood, ``cosipy`` defines a series of interfaces. These are protocol classes with well-defined inputs and outputs. A description of each interface is available in the [cosipy documentation](https://cositools-cosipy.readthedocs.io/en/latest/api/interfaces.html).
+With the intention of allowing developers and users to easily try different versions of every component needed to compute the likelihood, COSIPy defines a series of interfaces. These are protocol classes with well-defined inputs and outputs. A description of each interface is available in the [COSIPy documentation](https://cositools-cosipy.readthedocs.io/en/latest/api/interfaces.html).
 
-Many current implementations of these interfaces are wrappers around classes from the modules above, which predate the interfaces refactor. However, any code that accepts an interface is agnostic to the underlying implementation, so you can swap in your own implementation—for testing, experimentation, or extending cosipy—without modifying cosipy itself. That is, at least, the goal. If you find that an interface definition is not sufficient for your needs, please open an issue to discuss it.
+Many current implementations of these interfaces are wrappers around classes from the modules above, which predate the interfaces refactor. However, any code that accepts an interface is agnostic to the underlying implementation, so you can swap in your own implementation—for testing, experimentation, or extending COSIPy—without modifying COSIPy itself. That is, at least, the goal. If you find that an interface definition is not sufficient for your needs, please open an issue to discuss it.
 
 ## Integration with 3ML and astromodels
 
@@ -174,7 +174,7 @@ Once you have a global likelihood function, the analysis machinery is the same w
 
 ## Next steps and challenges
 
-The cosipy library is under active development in preparation for the COSI launch scheduled in 2027. There are many open issues and desired features, and contributions are welcome!
+The COSIPy library is under active development in preparation for the COSI launch scheduled in 2027. There are many open issues and desired features, and contributions are welcome!
 
 There are three main development frontiers:
 
@@ -188,7 +188,7 @@ In DC4, background estimation techniques improved relative to DC3, and they were
 
 ### Improve performance and reduce compute costs
 
-While the current version of `cosipy` can, in principle, extract all scientifically relevant measurements from COSI data, we expect that in practice some analyses will currently turn to be too computationally expensive.
+While the current version of COSIPy can, in principle, extract all scientifically relevant measurements from COSI data, we expect that in practice some analyses will currently turn to be too computationally expensive.
 
 There are several areas where we can likely make substantial improvements, including a number of low-hanging opportunities:
 
