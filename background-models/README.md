@@ -10,31 +10,30 @@ The BG models are provided for each of the following components, as well as for 
 
 | Component | Description |
 | --- | --- |
-| Extragalactic gamma-ray background (EGB) | Isotropic cosmic diffuse gamma-ray emission |
-| Galactic diffuse continuum emission | Diffuse continuum emission from cosmic-ray interactions with the interstellar gas and radiation fields, dominated by inverse Compton emission |
+| Cosmic photons | Isotropic cosmic diffuse gamma-ray emission, also knowns as the extragalactic gamma-ray background (EGB) |
+| Galactic diffuse | Diffuse continuum emission from cosmic-ray interactions with the interstellar gas and radiation fields, dominated by inverse Compton emission |
 | Albedo photons | Gamma rays produced by cosmic-ray interactions in the Earth's atmosphere |
-| Albedo cosmic rays | Prompt and delayed instrumental emission induced by albedo (secondary) protons, electrons, positrons, and neutrons from the Earth's atmosphere |
-| Primary positrons | Prompt and delayed instrumental emission induced by primary cosmic-ray positrons |
-| Other instrumental components | Prompt and delayed instrumental emission induced by primary cosmic-ray protons, alpha particles, and electrons |
+| Albedo | Prompt and delayed instrumental emission induced by albedo (secondary) protons, electrons, positrons, and neutrons from the Earth's atmosphere, also referred to as secondary cosmic rays |
+| Positrons | Prompt and delayed instrumental emission induced by primary cosmic-ray positrons |
+| Cosmic rays | Prompt and delayed instrumental emission induced by primary cosmic-ray protons, alpha particles, and electrons |
 | SAA protons | Delayed instrumental emission from the activation of the instrument and spacecraft by trapped protons during passages through the South Atlantic Anomaly (SAA). Events recorded during the SAA passages themselves are removed. |
 
 We refer to all of these components as BGs because they constitute BG emission for many astrophysical analyses, although each component is scientifically interesting in its own right.
 
 ## Background Models
-**How the BG models are made:** The BG models are obtained by smoothing a BG distribution, which can come from simulations or, in the case of flight data, from measurements. In either case, the input has finite statistics and contains statistical fluctuations that should not be part of the model. Smoothing suppresses these fluctuations, and it is the key step in making a good BG model: insufficient smoothing leaves residual fluctuations, while the smoothing itself can introduce systematic differences between the model and the underlying BG distribution. For DC5, the BG models are made by smoothing the simulated BG, so fitting them to the mock dataset tests the effects of both the statistical fluctuations in the data and the imperfections of the smoothing procedure. More generally, a BG model is never perfect, and the associated systematic uncertainties should be taken into account in any analysis.
+**How the BG models are made:** The BG models are obtained by smoothing a BG distribution, which can come from simulations or, in the case of flight data, from measurements. In either case, the input has finite statistics and contains statistical fluctuations that should not be part of the model. Smoothing suppresses these fluctuations, and it is the key step in making a good BG model: insufficient smoothing leaves residual fluctuations, while the smoothing itself can introduce systematic differences between the model and the underlying BG distribution. For DC5, the BG model is made by smoothing the simulated BG, so fitting them to the mock dataset tests the effects of both the statistical fluctuations in the data and the imperfections of the smoothing procedure. More generally, a BG model is never perfect, and the associated systematic uncertainties should be taken into account in any analysis.
 
-Two versions of the BG models are provided:
+For DC5, only one type of BG model is provided which uses **Gaussian smoothing**. The simulated BG distribution of each component is smoothed over the scattering direction ($\psi\chi$) using a Gaussian kernel with a full width at half maximum (FWHM) of 10 degrees, independently within each bin of measured energy and Compton scattering angle ($\phi$).
 
-1. **Gaussian smoothing:** The simulated BG distribution of each component is smoothed over the scattering direction ($\psi\chi$) using a Gaussian kernel with a full width at half maximum (FWHM) of 10 degrees, independently within each bin of measured energy and Compton scattering angle ($\phi$).
-2. **Normalizing flows (coming soon):** A more sophisticated smoothing approach, based on the normalizing-flow model that is used for the unbinned response. These models will be added once available.
+We expect to develop more accurate background models that will replace the Gaussian smoothing technique when they are ready. For example, the **Normalizing flows (coming soon)** method is a more sophisticated smoothing approach, based on the normalizing-flow model that is used for the unbinned response. 
 
 The BG models are derived from the same simulations that were used to construct the mock dataset, and no additional systematic differences have been introduced, other than those that result from the smoothing. In contrast, the BG in the real flight data will differ from the simulated predictions, and so the BG models will need to be refined with in-flight measurements.
 
+**Files:** The BG models are distributed through HEASARC's CALDB, together with the DC5 response files (see [data-products](../data-products/README.md)). The models are binned in Galactic coordinates and are organized by the same energy ranges as the responese files. For each energy range (511 keV, continuum, etc.), one model is provided per BG component in the table above, for a total of 42 separate files. In addition to the individual components, a total BG model (the sum of all components) is provided for each energy range, i.e. 6 additional files. For point-source analyses, we recommend using the total BG model for the relevant energy range. For more complex analyses, such as diffuse emission or line studies, the individual components can be included as separate templates. Recommendations for specific analysis types are given below.
+
+**Spectral scaling:** In COSIPy, any BG model (the total model or an individual component) can be scaled by a power-law spectral model with a free normalization and index. The normalization sets the overall BG rate, while the index adjusts the spectral shape: each energy bin is reweighted by $E^{-\mathrm{index}}$ and the model is renormalized so that the total rate remains set by the normalization. An index of zero leaves the shape unchanged, a positive index softens the spectrum, and a negative index hardens it. The index is therefore a tilt relative to the input model rather than an absolute spectral index, allowing the fit to correct for spectral differences between the BG model and the data.
+
 **Creating test datasets:** The BG models can also be used to create simple test datasets. A realized BG dataset can be generated by sampling each bin of a smooth BG model from a Poisson distribution, using the model value as the mean. The only difference between this dataset and the model is then statistical fluctuations, which makes it useful for testing an analysis in the ideal case of a perfect BG model (with only statistical variations). Alternatively, the simulated BG events can be randomly split into two equal halves. One half serves as a mock dataset, and the other half is smoothed to create a BG model. Since both halves are drawn from the same underlying distribution, comparing the two provides a controlled test of the smoothing procedure, which is useful for developing and testing smoothing algorithms. The DC4 BG simulations are not included in the DC5 release, but they can be downloaded from the [DC4 release](https://github.com/cositools/cosi-data-challenges/tree/data_challenge_4.2).
-
-**Total model and components:** In addition to the individual components, a total BG model (the sum of all components) is provided. For point-source analyses, we recommend using the total BG model. For more complex analyses, such as diffuse emission or line studies, the individual components can be included as separate templates. Recommendations for specific analysis types are given [below](#analysis-recommendations).
-
-**Spectral scaling:** In cosipy, any BG model (the total model or an individual component) can be scaled by a power-law spectral model with a free normalization and index. The normalization sets the overall BG rate, while the index adjusts the spectral shape: each energy bin is reweighted by $E^{-\mathrm{index}}$ and the model is renormalized so that the total rate remains set by the normalization. An index of zero leaves the shape unchanged, a positive index softens the spectrum, and a negative index hardens it. The index is therefore a tilt relative to the input model rather than an absolute spectral index, allowing the fit to correct for spectral differences between the BG model and the data.
 
 **Time dependence:** The BG rate varies on several timescales ([Gallego et al. 2026](https://iopscience.iop.org/article/10.3847/1538-4357/ae32f4)):
 - Geomagnetic cutoff: on minute timescales, the rate varies along the orbit, anti-correlated with the geomagnetic cutoff rigidity.
@@ -43,27 +42,15 @@ The BG models are derived from the same simulations that were used to construct 
 
 The BG models provided for DC5 are time-integrated. A time-dependent BG model, together with methods for fitting it, is planned for launch.
 
-**Files:** The BG models are distributed through HEASARC, together with the other DC5 data products (see [data-products](../data-products/README.md)). The models are binned in Galactic coordinates and are organized by analysis energy range:
-
-| Energy range | Corresponding science case |
-| --- | --- |
-| Continuum | Continuum sources |
-| 511 keV line (coming soon) | Positron annihilation |
-| 1157 keV line | <sup>44</sup>Ti |
-| 1173 keV line | <sup>60</sup>Fe (low-energy line) |
-| 1333 keV line | <sup>60</sup>Fe (high-energy line) |
-| 1809 keV line | <sup>26</sup>Al |
-
-For each energy range, one model is provided per BG component, together with the total BG model.
 
 ## Astrophysical Sources: Starting Source Catalog
-The astrophysical sources are modeled using the starting source catalog, which is distributed through HEASARC together with the other DC5 data products (see [data-products](../data-products/README.md)). The catalog is an [astromodels](https://astromodels.readthedocs.io/en/latest/) YAML file that specifies the position, spatial model, and spectral model of each source. Some sources are defined by external FITS files, containing either spectra or data cubes. The catalog can be loaded with astromodels and used as the sky model in cosipy, where the source models are convolved with the instrument response and fit together with the BG models.
+The astrophysical sources are modeled using the starting source catalog, which is distributed through HEASARC's CALDB together with the other DC5 response files and background models (see [data-products](../data-products/README.md)). The catalog is an [astromodels](https://astromodels.readthedocs.io/en/latest/) YAML file that specifies the position, spatial model, and spectral model of each source. Some sources are defined by external FITS files, containing either spectra or data cubes. The catalog can be loaded with astromodels and used as the sky model in COSIPy, where the source models are convolved with the instrument response and fit together with the BG models.
 
 The catalog is intended to mimic an initial model of the COSI sky based on prior knowledge from other instruments. By design, it is incomplete and imperfect with respect to the contents of the mock dataset. For example, some spectral models may be inaccurate, some cataloged sources may not be present in the data, and some sources in the data may be missing from the catalog. The catalog should therefore be used as a starting point, and refined based on the data.
 
 
 ## Data-Driven Background Estimation
-Whenever possible, the BG can also be estimated directly from the data. The appropriate method depends on the source class and the analysis objective. cosipy includes methods for estimating the BG for transient, line, and continuum analyses, as demonstrated in the following example notebooks:
+Whenever possible, the BG can also be estimated directly from the data. The appropriate method depends on the source class and the analysis objective. COSIPy includes methods for estimating the BG for transient, line, and continuum analyses, as demonstrated in the following example notebooks:
 - [Transient background estimation](https://github.com/cositools/cosipy/blob/main/docs/tutorials/background_estimation/transient_background/Transient_background_example.ipynb)
 - [Line background estimation](https://github.com/cositools/cosipy/blob/main/docs/tutorials/background_estimation/line_background/line_background_estimation_example_notebook.ipynb)
 - [Continuum background estimation](https://github.com/cositools/cosipy/blob/main/docs/tutorials/background_estimation/continuum_estimation/BG_estimationNN_example.ipynb)
