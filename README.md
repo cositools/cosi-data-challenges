@@ -140,12 +140,12 @@ COSI's first key science goal is to uncover the origin of Galactic positrons. Th
 - Search for in-flight annihilation emission above 511 keV, and constrain the positron injection energy
 
 **The challenges will use the following detector response files:** 
-- Response511.o4.e509_513.s20881894470591.m2555.filtered.nonsparse.binnedimaging.imagingresponse.h5 <br />
-- ResponseContinuum.o3.e100_10000.b10log.s10396905069491.m2284.filtered.nonsparse.binnedimaging.imagingresponse.h5 <br />
-- extended_source_response_511_merged.h5.gz (precomputed 511 keV extended source response file)
-- extended_source_response_continuum_merged.h5.gz (precomputed continuum extended source response file)
+- cs_511_response_gct_v00.fits <br />
+- cs_continuum_response_gct_v00.fits <br />
+- cs_511_preconvolved_gct_v00.fits (preconvolved 511 keV extended source response file)
+- cs_continuum_preconvolved_gct_v00.fits (preconvolved continuum extended source response file)
 
-The line response is used to analyze the 511 keV line emission, and the continuum response is used to analyze the ortho-positronium continuum and the in-flight annihilation emission. Currently, these components cannot be analyzed simultaneously in binned analyses, as described in the [Known Caveats and Limitations](#known-caveats-and-limitations) section. The precomputed extended source responses should be used for imaging in Galactic coordinates and for the 511 keV spectral fit notebook when analyzing extended emission. Note that the instrumental background contains a bright 511 keV line, and so the background treatment requires particular care (see [background-models](background-models/README.md)).
+The line response is used to analyze the 511 keV line emission, and the continuum response is used to analyze the ortho-positronium continuum and the in-flight annihilation emission. Currently, these components cannot be analyzed simultaneously in binned analyses, as described in the [Known Caveats and Limitations](#known-caveats-and-limitations) section. The preconvolved extended source responses should be used for imaging in Galactic coordinates and for the 511 keV spectral fit notebook when analyzing extended emission. Note that the instrumental background contains a bright 511 keV line, and so the background treatment requires particular care (see [background-models](background-models/README.md)).
 
 </details>
 
@@ -169,16 +169,16 @@ COSI's second key science goal is to reveal Galactic element formation. The Key 
 - _Stretch goal:_ Search for other nuclear line emission
 
 **The challenges will use the following detector response files:** 
-- Response26Al.o4.e1805_1812.s10036231691364.m1045.filtered.nonsparse.binnedimaging.imagingresponse.h5
-- extended_source_response_Al26_merged.h5.gz
-- Response60FeHigh.o4.e1329_1336.s10201526728102.m1287.filtered.nonsparse.binnedimaging.imagingresponse.h5
-- Response60FeLow.o4.e1170_1176.s9552269354945.m1188.filtered.nonsparse.binnedimaging.imagingresponse.h5
-- extended_source_response_Fe60_low_merged.h5.gz
-- extended_source_response_Fe60_high_merged.h5.gz
-- Response44Ti.o4.e1154_1160.s9607532021290.m1215.filtered.nonsparse.binnedimaging.imagingresponse.h5
-- extended_source_response_Ti44_merged.h5.gz 
+- cs_al26_response_gct_v00.fits
+- cs_al26_preconvolved_gct_v00.fits
+- cs_fe60high_response_gct_v00.fits
+- cs_fe60low_response_gct_v00.fits
+- cs_fe60high_preconvolved_gct_v00.fits
+- cs_fe60low_preconvolved_gct_v00.fits
+- cs_ti44_response_gct_v00.fits
+- cs_ti44_preconvolved_gct_v00.fits 
 
-Each gamma-ray line has a different response, and the response files are labeled by isotope. Note that <sup>60</sup>Fe has two separate response files for the two decay lines at 1173 keV and 1332 keV. Currently, these two line components cannot be analyzed simultaneously using a binned analysis, as described in the [Known Caveats and Limitations](#known-caveats-and-limitations) section. However, an unbinned analysis might be suitable. The precomputed extended source responses should be used for imaging in Galactic coordinates and for spectral fits of extended emission.
+Each gamma-ray line has a different response, and the response files are labeled by isotope. Note that <sup>60</sup>Fe has two separate response files for the two decay lines at 1173 keV (low) and 1332 keV (high). Currently, these two line components cannot be analyzed simultaneously using a binned analysis, as described in the [Known Caveats and Limitations](#known-caveats-and-limitations) section. However, an unbinned analysis might be suitable. The preconvolved extended source responses should be used for imaging in Galactic coordinates and for spectral fits of extended emission.
 
 </details>
 
@@ -229,8 +229,8 @@ Local particle events:
 - t = 1836055159.5 s
 
 **The binned analysis will require the following detector response files:** 
-- ResponseContinuum.o3.e100_10000.b10log.s10396905069491.m2284.filtered.nonsparse.binnedimaging.imagingresponse.h5 <br />
-- ResponseContinuum.o3.pol.e200_10000.b4.p12.relx.s10396905069491.m420.filtered.binnedpolarization.11D.h5 <br />
+- cs_continuum_response_gct_v00.fits <br />
+- cs_continuum_response_pol_gct_v00.fits <br />
   
 Note: The second response file is used for polarization analysis and has fewer energy bins.
 
@@ -254,11 +254,11 @@ While the main science goals for COSI are not directly related to many Galactic 
 - Measure the spectrum and morphology of the Galactic diffuse continuum emission
 
 **The challenges will use the following detector response files:** <br />
-- ResponseContinuum.o3.e100_10000.b10log.s10396905069491.m2284.filtered.nonsparse.binnedimaging.imagingresponse.h5 <br />
-- ResponseContinuum.o3.pol.e200_10000.b4.p12.relx.s10396905069491.m420.filtered.binnedpolarization.11D.h5 <br />
-- extended_source_response_continuum_merged.h5.gz <br />
+- cs_continuum_response_gct_v00.fits <br />
+- cs_continuum_response_pol_gct_v00.fits <br />
+- cs_continuum_preconvolved_gct_v00.fits <br />
 
-Note: The second response file is used for polarization analysis, and the extended source response should be used to analyze the Galactic diffuse continuum emission when imaging or performing a spectral fit.
+Note: The second response file is used for polarization analysis, and the preconvolved source response should be used to analyze the Galactic diffuse continuum emission when imaging or performing a spectral fit.
 
 </details>
 
@@ -279,8 +279,8 @@ While the main science goals for COSI are not directly related to many extragala
 - Detect and characterize the extragalactic gamma-ray background (EGB)
 
 **All challenges should use the same detector response files:** <br />
-- ResponseContinuum.o3.e100_10000.b10log.s10396905069491.m2284.filtered.nonsparse.binnedimaging.imagingresponse.h5 <br />
-- ResponseContinuum.o3.pol.e200_10000.b4.p12.relx.s10396905069491.m420.filtered.binnedpolarization.11D.h5 <br />
+- cs_continuum_response_gct_v00.fits <br />
+- cs_continuum_response_pol_gct_v00.fits <br />
 
 Note: The second response file is used for polarization analysis.
 
@@ -313,9 +313,9 @@ Since the times of solar flares will generally be known from other observatories
 - t = 1843347195.0 s
 
 **The binned analysis will require the following detector response files:** 
-- ResponseContinuum.o3.e100_10000.b10log.s10396905069491.m2284.filtered.nonsparse.binnedimaging.imagingresponse.h5 <br />
-- ResponseContinuum.o3.pol.e200_10000.b4.p12.relx.s10396905069491.m420.filtered.binnedpolarization.11D.h5 <br />
-- Response511.o4.e509_513.s20881894470591.m2555.filtered.nonsparse.binnedimaging.imagingresponse.h5 <br />
+- cs_continuum_response_gct_v00.fits <br />
+- cs_continuum_response_pol_gct_v00.fits <br />
+- cs_511_response_gct_v00.fits <br />
   
 Note: The second response file is used for polarization analysis and has fewer energy bins. The third response file is used for the 511 keV line. Searches for other lines may require a different response, and determining the appropriate response is part of the challenge.
 
@@ -337,7 +337,7 @@ The DC5 mock dataset may or may not contain a DM signal. Whether a DM signal is 
 - Assess the impact of background modeling uncertainties on DM searches
 
 **The challenges will use the following detector response file:** <br />
-- ResponseContinuum.o3.e100_10000.b10log.s10396905069491.m2284.filtered.nonsparse.binnedimaging.imagingresponse.h5 <br />
+- cs_continuum_response_gct_v00.fits <br />
 
 Note: Searches for DM line signals may require a different response, and determining the appropriate response is part of the challenge.
   
